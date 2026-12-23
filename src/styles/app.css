@@ -329,3 +329,13 @@ small { color: var(--muted); }
 .link-plain { color: var(--muted); font-size: 0.95rem; }
 .menu li a { display: flex; align-items: center; gap: 14px; width: 100%; min-height: 54px; padding: 0 12px; border-radius: 14px; color: inherit; text-decoration: none; font-weight: 600; }
 .menu li a:hover { background: rgba(255, 255, 255, 0.06); }
+
+/* Song of the day */
+.daily { display: flex; align-items: center; gap: 14px; padding: 12px 14px; margin-block: 6px 4px; border-radius: 22px; background: linear-gradient(120deg, color-mix(in srgb, var(--accent) 26%, var(--card)), var(--card) 70%); border: 1px solid var(--line); }
+.daily-cover { flex: none; width: 76px; height: 76px; border-radius: 16px; overflow: hidden; box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45); }
+.daily-cover > * { width: 100%; height: 100%; }
+.daily-text { min-width: 0; flex: 1; display: grid; gap: 2px; }
+.daily-text h2 { font-size: 0.85rem; font-weight: 600; color: var(--accent); letter-spacing: 0.02em; margin: 0; }
+.daily-text strong { font-size: 1.1rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.daily-text small { color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+@media (max-width: 380px) { .daily .btn { padding-inline: 14px; } .daily-cover { width: 64px; height: 64px; } }

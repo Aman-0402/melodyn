@@ -1,5 +1,6 @@
-import { Heart, Shuffle } from "lucide-react";
+import { Heart, Play, Shuffle } from "lucide-react";
 import { Empty } from "../components/AddSongs.jsx";
+import { CoverArt } from "../components/CoverArt.jsx";
 import { ArtistRow } from "../components/ArtistRow.jsx";
 import { CoverFlow } from "../components/CoverFlow.jsx";
 import { Logo } from "../components/Logo.jsx";
@@ -8,7 +9,7 @@ import { SongList } from "../components/SongRow.jsx";
 import { useLibrary } from "../context/LibraryContext.jsx";
 import { usePlayer } from "../context/PlayerContext.jsx";
 import { go } from "../hooks/useRoute.js";
-import { groupSongs, sortSongs } from "../lib/library.js";
+import { groupSongs, songOfTheDay, sortSongs } from "../lib/library.js";
 
 function greeting() {
   const h = new Date().getHours();
@@ -16,7 +17,7 @@ function greeting() {
 }
 
 export function Home() {
-  const { songs, ready, recents, byId, favorites } = useLibrary();
+  const { songs, trending, ready, recents, byId, favorites } = useLibrary();
   const { playList } = usePlayer();
   if (!ready) return <div className="page" />;
   const here = songs.filter((s) => s.available);
@@ -33,6 +34,7 @@ export function Home() {
         </Empty>
       </div>
     );
+  const pick = songOfTheDay([...here, ...trending]);
   const artists = groupSongs(songs, "artist");
   const recent = recents.map(byId).filter((s) => s?.available && !s.preview).slice(0, 6);
   const all = sortSongs(here, "title");
@@ -54,6 +56,22 @@ export function Home() {
         </button>
       </div>
 
+      {pick && (
+        <section className="daily" aria-labelledby="h-daily">
+          <span className="daily-cover">
+            <CoverArt song={pick} />
+          </span>
+          <div className="daily-text">
+            <h2 id="h-daily">Song of the day</h2>
+            <strong>{pick.title}</strong>
+            <small>{pick.artist}{pick.preview ? " · 30 second preview" : ""}</small>
+          </div>
+          <button type="button" className="btn primary" onClick={() => playList([pick.id], pick.id)} aria-label={`Play ${pick.title} by ${pick.artist}`}>
+            <Play size={20} fill="currentColor" aria-hidden /> Play
+          </button>
+        </section>
+      )}
+
       <section aria-labelledby="h-artists">
         <h2 id="h-artists">Artists</h2>
         <ArtistRow artists={artists} />
@@ -65,8 +83,6 @@ export function Home() {
           <CoverFlow songs={flow} onPlay={(s) => playList(flow.map((r) => r.id), s.id)} />
         </section>
       )}
-
-      <Trending />
 
       {recent.length > 0 && (
         <section aria-labelledby="h-recent">
@@ -84,6 +100,8 @@ export function Home() {
           </button>
         )}
       </section>
+
+      <Trending />
     </div>
   );
 }

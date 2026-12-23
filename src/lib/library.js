@@ -74,9 +74,19 @@ export function searchSongs(songs, query) {
   const words = String(query ?? "").toLowerCase().normalize("NFKD").replace(/[\u0300-\u036f]/g, "").split(/\s+/).filter(Boolean);
   if (!words.length) return [];
   return songs.filter((s) => {
-    const hay = `${s.title} ${s.artist} ${s.album}`.toLowerCase().normalize("NFKD").replace(/[\u0300-\u036f]/g, "");
+    const hay = `${s.title} ${s.artist} ${s.artists ?? ""} ${s.album}`.toLowerCase().normalize("NFKD").replace(/[\u0300-\u036f]/g, "");
     return words.every((w) => hay.includes(w));
   });
+}
+
+/** The same song all day, a different one tomorrow: the day's date picks it, so nothing needs to be saved. */
+export function songOfTheDay(songs, date = new Date()) {
+  if (!songs.length) return null;
+  const key = `${date.getFullYear()}-${date.getMonth() + 1}-${date.getDate()}`;
+  let h = 2166136261; // FNV-1a: a small, even spread from a short text
+  for (const c of key) h = Math.imul(h ^ c.charCodeAt(0), 16777619) >>> 0;
+  const ordered = [...songs].sort((a, b) => (a.id < b.id ? -1 : 1));
+  return ordered[h % ordered.length];
 }
 
 export function formatTime(seconds) {

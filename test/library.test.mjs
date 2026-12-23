@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import {
-  buildOrder, formatSize, formatTime, groupSongs, hueOf, initials, makeId, mergeSongs, nextIndex, nextRepeat, parseFileName, prevIndex, searchSongs,
+  buildOrder, formatSize, formatTime, groupSongs, hueOf, initials, makeId, mergeSongs, nextIndex, nextRepeat, parseFileName, prevIndex, searchSongs, songOfTheDay,
   shuffled, slug, sortSongs,
 } from "../src/lib/library.js";
 import { dominantColour, themeFrom } from "../src/lib/colour.js";
@@ -176,4 +176,16 @@ test("a song with a stream address plays without a file on the phone, and cannot
   assert.equal(kept.onPhone, true);
   const [waiting] = mergeSongs([{ id: "c-d", title: "D", artist: "C", file: "C - D.mp3" }], []);
   assert.equal(waiting.available, false);
+});
+
+test("the song of the day is the same all day and changes with the date", () => {
+  const songs = Array.from({ length: 40 }, (_, i) => ({ id: `s${i}`, title: `T${i}` }));
+  const morning = songOfTheDay(songs, new Date(2026, 11, 23, 7, 0));
+  const night = songOfTheDay(songs, new Date(2026, 11, 23, 23, 30));
+  assert.equal(morning.id, night.id);
+  const week = new Set(Array.from({ length: 7 }, (_, d) => songOfTheDay(songs, new Date(2026, 11, 10 + d)).id));
+  assert.ok(week.size >= 4, `only ${week.size} different songs in a week`);
+  assert.equal(songOfTheDay([], new Date()), null);
+  // The order the songs arrive in does not change the pick.
+  assert.equal(songOfTheDay([...songs].reverse(), new Date(2026, 11, 23)).id, songOfTheDay(songs, new Date(2026, 11, 23)).id);
 });
