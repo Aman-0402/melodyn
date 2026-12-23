@@ -22,6 +22,12 @@ const folder = resolve(args.find((a) => !a.startsWith("--")) ?? "public/music");
 const hosted = folder === resolve("public/music");
 const out = resolve("src/data/songs.json");
 
+/**
+ * A path made safe for a web address, one piece at a time. Characters that are allowed in a path (& , + = @ $ ; :) stay as they
+ * are: Vite's own server only understands those unescaped, so "Noor, Khan & Madhurxo - Aarzu.mp3" would not play there if written with %26.
+ */
+const webPath = (parts) => parts.map((p) => encodeURIComponent(p).replace(/%(26|2C|2B|3D|40|24|3B|3A)/gi, (_, h) => String.fromCharCode(parseInt(h, 16)))).join("/");
+
 async function walk(dir) {
   const found = [];
   for (const entry of await readdir(dir, { withFileTypes: true })) {
@@ -45,7 +51,7 @@ function pictureFor(songPath) {
     const hit = lists.get(dir).find((f) => IMAGES.includes(extname(f).toLowerCase()) && basename(f, extname(f)).toLowerCase() === stem);
     const full = hit && join(dir, hit);
     // Only pictures inside public/ are published with the site.
-    if (full && !relative(resolve("public"), full).startsWith("..")) return relative(resolve("public"), full).split(sep).map(encodeURIComponent).join("/");
+    if (full && !relative(resolve("public"), full).startsWith("..")) return webPath(relative(resolve("public"), full).split(sep));
   }
   return "";
 }
@@ -87,7 +93,7 @@ for (const { path, name } of files.sort((a, b) => a.name.localeCompare(b.name)))
     cover = `covers/${id}.${ext}`;
   }
   const song = { id, title, artist, album: tags.common?.album || albums[basename(name, extname(name)).toLowerCase()] || "", file: name, cover, duration: Math.round(tags.format?.duration ?? 0) };
-  if (hosted) song.stream = relative(folder, path).split(sep).map(encodeURIComponent).join("/").replace(/^/, "music/");
+  if (hosted) song.stream = "music/" + webPath(relative(folder, path).split(sep));
   songs.push(song);
 }
 

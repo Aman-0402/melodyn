@@ -224,7 +224,7 @@ export function PlayerProvider({ children }) {
         failures.current++;
         setPlaying(false);
         // Skip a broken file, but stop once every song in the queue has failed in a row.
-        if (failures.current >= Math.max(1, latest.current.queue.order.length)) return say("This browser could not play these songs.");
+        if (failures.current >= Math.max(1, latest.current.queue.order.length)) return say(latest.current.queue.order.length > 1 ? "This browser could not play these songs." : "This song could not be played. Check your connection and try again.");
         say("That file could not be played. Skipping to the next song.");
         setTimeout(() => next(true), 900);
       },
