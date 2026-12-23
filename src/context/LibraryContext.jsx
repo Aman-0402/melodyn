@@ -19,7 +19,11 @@ export function LibraryProvider({ children }) {
   const [favorites, setFavorites] = useState(() => first.current.favorites ?? []);
   const [playlists, setPlaylists] = useState(() => first.current.playlists ?? []);
   const [recents, setRecents] = useState(() => first.current.recents ?? []);
-  const [liveBars, setLiveBars] = useState(() => first.current.liveBars ?? true);
+  // Bars send the sound through Web Audio, which some phones pause when the screen locks. So they start off on touch screens
+  // and on elsewhere, until the person picks. An old saved "on" that was never picked by hand counts as unpicked.
+  const [barsPick, setBarsPick] = useState(() => (first.current.barsPicked ? first.current.liveBars : null));
+  const liveBars = barsPick ?? !window.matchMedia?.("(pointer: coarse)").matches;
+  const setLiveBars = useCallback((on) => setBarsPick(!!on), []);
   const [progress, setProgress] = useState(null);
   const [notice, setNotice] = useState(null);
 
@@ -41,7 +45,7 @@ export function LibraryProvider({ children }) {
     refresh();
   }, [refresh]);
 
-  useEffect(() => writePrefs({ favorites, playlists, recents, liveBars }), [favorites, playlists, recents, liveBars]);
+  useEffect(() => writePrefs({ favorites, playlists, recents, liveBars: barsPick ?? false, barsPicked: barsPick !== null }), [favorites, playlists, recents, barsPick]);
 
   const toggleFavorite = useCallback((id) => setFavorites((f) => (f.includes(id) ? f.filter((x) => x !== id) : [id, ...f])), []);
   const isFavorite = useCallback((id) => favorites.includes(id), [favorites]);

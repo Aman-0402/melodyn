@@ -44,7 +44,7 @@ function Storage() {
         <input type="checkbox" checked={liveBars} onChange={(e) => setLiveBars(e.target.checked)} />
         <span>
           Bars that follow the music
-          <small>Turn off if the lock screen controls ever act up.</small>
+          <small>Off by default on phones so music keeps playing with the screen locked. Turn on to see them.</small>
         </span>
       </label>
       <p className="hint">{songs.length - imported.length > 0 ? `${songs.length - imported.length} listed in songs.json are waiting for their files.` : ""}</p>
