@@ -1,5 +1,6 @@
 import { useEffect } from "react";
 import { AnimatePresence, motion } from "framer-motion";
+import { UpdateBar } from "./components/UpdateBar.jsx";
 import { Opening } from "./components/Opening.jsx";
 import { BottomNav } from "./components/BottomNav.jsx";
 import { FullPlayer, NowPanel } from "./components/FullPlayer.jsx";
@@ -105,6 +106,7 @@ export function App() {
       <TimerSheet />
       <Progress />
       <Toast />
+      <UpdateBar />
       <Opening />
     </div>
   );

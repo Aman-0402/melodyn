@@ -17,7 +17,7 @@ function greeting() {
 }
 
 export function Home() {
-  const { songs, trending, ready, recents, byId, favorites } = useLibrary();
+  const { songs, ready, recents, byId, favorites } = useLibrary();
   const { playList } = usePlayer();
   if (!ready) return <div className="page" />;
   const here = songs.filter((s) => s.available);
@@ -34,7 +34,7 @@ export function Home() {
         </Empty>
       </div>
     );
-  const pick = songOfTheDay([...here, ...trending]);
+  const pick = songOfTheDay(here); // full songs only, never a 30 second preview
   const artists = groupSongs(songs, "artist");
   const recent = recents.map(byId).filter((s) => s?.available && !s.preview).slice(0, 6);
   const all = sortSongs(here, "title");
@@ -64,7 +64,7 @@ export function Home() {
           <div className="daily-text">
             <h2 id="h-daily">Song of the day</h2>
             <strong>{pick.title}</strong>
-            <small>{pick.artist}{pick.preview ? " · 30 second preview" : ""}</small>
+            <small>{pick.artist}</small>
           </div>
           <button type="button" className="btn primary" onClick={() => playList([pick.id], pick.id)} aria-label={`Play ${pick.title} by ${pick.artist}`}>
             <Play size={20} fill="currentColor" aria-hidden /> Play
