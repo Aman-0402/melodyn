@@ -1,3 +1,4 @@
+import { RefreshCw } from "lucide-react";
 import { useEffect, useState } from "react";
 import { Empty, AddSongs } from "../components/AddSongs.jsx";
 import { ArtistPhoto, CoverArt } from "../components/CoverArt.jsx";
@@ -7,6 +8,7 @@ import { usePlayer } from "../context/PlayerContext.jsx";
 import { go } from "../hooks/useRoute.js";
 import { formatSize, groupSongs, sortSongs } from "../lib/library.js";
 import { tilt } from "../lib/tilt.js";
+import { builtAt, checkForUpdate } from "../lib/update.js";
 import { readPrefs, writePrefs } from "../lib/prefs.js";
 
 const SORTS = [
@@ -19,6 +21,33 @@ const VIEWS = [
   { id: "artists", label: "Artists" },
   { id: "albums", label: "Albums" },
 ];
+
+const UPDATE_TEXT = {
+  checking: "Checking for a new version…",
+  latest: "You have the latest version.",
+  updating: "New version found. Updating now…",
+  offline: "No connection. Try again when you are online.",
+  unsupported: "Updates are checked in the installed app or the live site, not in this view.",
+  failed: "Could not check. Try again in a moment.",
+};
+
+function AppVersion() {
+  const [state, setState] = useState(null);
+  const check = async () => {
+    setState("checking");
+    setState(await checkForUpdate());
+  };
+  return (
+    <section className="storage" aria-labelledby="h-version">
+      <h2 id="h-version">This app</h2>
+      <p className="hint">Melodyn{builtAt ? `, version of ${builtAt.toLocaleString("en-IN", { dateStyle: "medium", timeStyle: "short" })}` : ""}.</p>
+      <button type="button" className="btn" onClick={check} disabled={state === "checking" || state === "updating"}>
+        <RefreshCw size={18} aria-hidden /> Check for updates
+      </button>
+      <p className="hint" role="status" aria-live="polite">{state ? UPDATE_TEXT[state] : ""}</p>
+    </section>
+  );
+}
 
 function Storage() {
   const { usage: getUsage, imported, songs, liveBars, setLiveBars, ready } = useLibrary();
@@ -66,6 +95,7 @@ export function Library() {
         <h1>Library</h1>
         <Empty title="No songs yet">Add audio files named like “Artist - Title.mp3”. Melodyn reads the artist, title, album and cover from them.</Empty>
         <Storage />
+      <AppVersion />
       </div>
     );
   const sorted = sortSongs(songs, sort);
@@ -126,6 +156,7 @@ export function Library() {
         </ul>
       )}
       <Storage />
+      <AppVersion />
     </div>
   );
 }

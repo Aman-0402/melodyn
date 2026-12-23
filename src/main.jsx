@@ -25,7 +25,7 @@ if ("serviceWorker" in navigator && import.meta.env.PROD) {
   // After an update the new files take over: reload once, but never while a song is playing.
   const hadOne = Boolean(navigator.serviceWorker.controller);
   navigator.serviceWorker.addEventListener("controllerchange", () => {
-    if (hadOne && document.querySelector("audio")?.paused !== false) location.reload();
+    if (window.__melodynUpdating || (hadOne && document.querySelector("audio")?.paused !== false)) location.reload();
   });
   addEventListener("load", () => navigator.serviceWorker.register(`${import.meta.env.BASE_URL}sw.js`).catch(() => {}));
 }

@@ -24,7 +24,7 @@ function serviceWorker() {
         }
       };
       walk(outDir);
-      const version = Date.now().toString(36);
+      const version = BUILD.toString(36);
       const urls = [base, ...files.map((f) => base + f)];
       writeFileSync(
         join(outDir, "sw.js"),
@@ -41,7 +41,7 @@ self.addEventListener("activate", (e) => {
 self.addEventListener("fetch", (e) => {
   const req = e.request;
   // Songs stream straight from the network: they are big, and audio asks for byte ranges the cache cannot hold.
-  if (req.method !== "GET" || new URL(req.url).origin !== location.origin || req.headers.has("range") || /\\.(mp3|m4a|aac|flac|wav|ogg|oga|opus)$/i.test(new URL(req.url).pathname)) return;
+  if (req.method !== "GET" || new URL(req.url).origin !== location.origin || req.headers.has("range") || new URL(req.url).pathname.endsWith("/sw.js") || /\\.(mp3|m4a|aac|flac|wav|ogg|oga|opus)$/i.test(new URL(req.url).pathname)) return;
   // Pages: the cached app shell (the app has one page). Files: cache first, then the network.
   const key = req.mode === "navigate" ? ${JSON.stringify(base)} : req;
   e.respondWith(
@@ -60,9 +60,11 @@ self.addEventListener("fetch", (e) => {
 // Artist photos found in public/artists (artist-slug.webp). Only these are requested, so no 404s for the rest.
 const photos = existsSync("public/artists") ? readdirSync("public/artists").filter((f) => f.endsWith(".webp")).map((f) => f.replace(/\.webp$/, "")) : [];
 
+const BUILD = Date.now();
+
 export default defineConfig(({ command, isPreview }) => ({
   base: command === "build" || isPreview ? "/melodyn/" : "/",
-  define: { __ARTIST_PHOTOS__: JSON.stringify(photos) },
+  define: { __ARTIST_PHOTOS__: JSON.stringify(photos), __BUILD__: BUILD },
   plugins: [react(), serviceWorker()],
   build: { target: "es2022", chunkSizeWarningLimit: 700 },
 }));

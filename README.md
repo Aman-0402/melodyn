@@ -43,6 +43,8 @@ Name each file `Artist - Title.mp3` (m4a, flac, wav and ogg work too). Then eith
 
 > Use songs you made, bought, or that are free or royalty-free. Do not add music you have no right to copy.
 
+**Updates:** Library has a **Check for updates** button that compares this app with the live one and reloads into the new version if there is one.
+
 ## Install on Android
 
 Open the live link in Chrome, then menu ⋮ → **Add to Home screen** (or **Install app**). It opens full screen without the browser bar.
