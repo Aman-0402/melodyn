@@ -1,1 +1,92 @@
-[]
+[
+  {
+    "id": "unknown-artist-bairan",
+    "title": "Bairan",
+    "artist": "Unknown artist",
+    "album": "",
+    "file": "Bairan.mp3",
+    "cover": "",
+    "duration": 151,
+    "stream": "music/Bairan.mp3"
+  },
+  {
+    "id": "unknown-artist-dilruba-dilnasheen",
+    "title": "Dilruba Dilnasheen",
+    "artist": "Unknown artist",
+    "album": "",
+    "file": "Dilruba Dilnasheen.mp3",
+    "cover": "",
+    "duration": 173,
+    "stream": "music/Dilruba%20Dilnasheen.mp3"
+  },
+  {
+    "id": "unknown-artist-hui-malang",
+    "title": "Hui Malang",
+    "artist": "Unknown artist",
+    "album": "",
+    "file": "Hui Malang.mp3",
+    "cover": "",
+    "duration": 192,
+    "stream": "music/Hui%20Malang.mp3"
+  },
+  {
+    "id": "unknown-artist-khat",
+    "title": "Khat",
+    "artist": "Unknown artist",
+    "album": "",
+    "file": "Khat.mp3",
+    "cover": "",
+    "duration": 296,
+    "stream": "music/Khat.mp3"
+  },
+  {
+    "id": "unknown-artist-malang-title-track",
+    "title": "Malang (Title Track)",
+    "artist": "Unknown artist",
+    "album": "",
+    "file": "Malang (Title Track).mp3",
+    "cover": "",
+    "duration": 287,
+    "stream": "music/Malang%20(Title%20Track).mp3"
+  },
+  {
+    "id": "unknown-artist-sheesha-aakhya-mai-aakh-ghali-jo-bairan",
+    "title": "Sheesha (Aakhya Mai Aakh Ghali Jo Bairan)",
+    "artist": "Unknown artist",
+    "album": "",
+    "file": "Sheesha (Aakhya Mai Aakh Ghali Jo Bairan).mp3",
+    "cover": "",
+    "duration": 196,
+    "stream": "music/Sheesha%20(Aakhya%20Mai%20Aakh%20Ghali%20Jo%20Bairan).mp3"
+  },
+  {
+    "id": "unknown-artist-tere-bina-piya",
+    "title": "Tere Bina Piya",
+    "artist": "Unknown artist",
+    "album": "",
+    "file": "Tere Bina Piya.mp3",
+    "cover": "",
+    "duration": 236,
+    "stream": "music/Tere%20Bina%20Piya.mp3"
+  },
+  {
+    "id": "unknown-artist-tu-keh-de-toh",
+    "title": "Tu Keh De Toh",
+    "artist": "Unknown artist",
+    "album": "",
+    "file": "Tu Keh De Toh.mp3",
+    "cover": "",
+    "duration": 192,
+    "stream": "music/Tu%20Keh%20De%20Toh.mp3"
+  },
+  {
+    "id": "unknown-artist-vailiyaan-de-sardaar",
+    "title": "Vailiyaan de Sardaar",
+    "artist": "Unknown artist",
+    "album": "",
+    "file": "Vailiyaan de Sardaar.mp3",
+    "cover": "",
+    "duration": 194,
+    "stream": "music/Vailiyaan%20de%20Sardaar.mp3"
+  }
+]
