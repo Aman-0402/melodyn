@@ -1,4 +1,4 @@
-import { readdirSync, statSync, writeFileSync } from "node:fs";
+import { existsSync, readdirSync, statSync, writeFileSync } from "node:fs";
 import { join, relative } from "node:path";
 import react from "@vitejs/plugin-react";
 import { defineConfig } from "vite";
@@ -56,8 +56,12 @@ self.addEventListener("fetch", (e) => {
   };
 }
 
+// Artist photos found in public/artists (artist-slug.webp). Only these are requested, so no 404s for the rest.
+const photos = existsSync("public/artists") ? readdirSync("public/artists").filter((f) => f.endsWith(".webp")).map((f) => f.replace(/\.webp$/, "")) : [];
+
 export default defineConfig(({ command, isPreview }) => ({
   base: command === "build" || isPreview ? "/melodyn/" : "/",
+  define: { __ARTIST_PHOTOS__: JSON.stringify(photos) },
   plugins: [react(), serviceWorker()],
   build: { target: "es2022", chunkSizeWarningLimit: 700 },
 }));

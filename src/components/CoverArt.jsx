@@ -26,8 +26,8 @@ export function CoverArt({ song, name, className = "" }) {
 
 /** A round artist photo: the one in public/artists if there is one, else the cover of one of their songs. */
 export function ArtistPhoto({ artist, className = "" }) {
-  const [photo, setPhoto] = useState(true);
-  useEffect(() => setPhoto(true), [artist.slug]);
+  const [photo, setPhoto] = useState(() => __ARTIST_PHOTOS__.includes(artist.slug));
+  useEffect(() => setPhoto(__ARTIST_PHOTOS__.includes(artist.slug)), [artist.slug]);
   if (photo)
     return <img className={`cover ${className}`} src={artistPhoto(artist.slug)} alt="" draggable="false" onError={() => setPhoto(false)} />;
   return <CoverArt song={artist.songs[0]} name={artist.name} className={className} />;
