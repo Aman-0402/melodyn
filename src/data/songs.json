@@ -40,16 +40,6 @@
     "stream": "music/Jasmine%20Sandlas%20-%20Vailiyaan%20de%20Sardaar.mp3"
   },
   {
-    "id": "king-tere-bina-piya",
-    "title": "Tere Bina Piya",
-    "artist": "KING",
-    "album": "",
-    "file": "KING - Tere Bina Piya.mp3",
-    "cover": "music/KING%20-%20Tere%20Bina%20Piya.jpg",
-    "duration": 236,
-    "stream": "music/KING%20-%20Tere%20Bina%20Piya.mp3"
-  },
-  {
     "id": "mitta-ror-swara-verma-sheesha-aakhya-mai-aakh-ghali-jo-bairan",
     "title": "Sheesha (Aakhya Mai Aakh Ghali Jo Bairan)",
     "artist": "Mitta Ror & Swara Verma",
@@ -78,6 +68,16 @@
     "cover": "music/Rito%20Riba%20-%20Dilruba%20Dilnasheen.jpg",
     "duration": 173,
     "stream": "music/Rito%20Riba%20-%20Dilruba%20Dilnasheen.mp3"
+  },
+  {
+    "id": "sonu-nigam-shreya-ghoshal-tere-bina-piya",
+    "title": "Tere Bina Piya",
+    "artist": "Sonu Nigam & Shreya Ghoshal",
+    "album": "",
+    "file": "Sonu Nigam & Shreya Ghoshal - Tere Bina Piya.mp3",
+    "cover": "music/Sonu%20Nigam%20%26%20Shreya%20Ghoshal%20-%20Tere%20Bina%20Piya.jpg",
+    "duration": 236,
+    "stream": "music/Sonu%20Nigam%20%26%20Shreya%20Ghoshal%20-%20Tere%20Bina%20Piya.mp3"
   },
   {
     "id": "ved-sharma-malang-title-track",
