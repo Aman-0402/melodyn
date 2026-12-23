@@ -1,0 +1,30 @@
+# Agent.md
+
+Rules, map and progress for Melodyn, a personal music PWA. Read this first.
+
+## Rules
+
+- **No audio in the repository.** `audio/`, `*.mp3`, `*.m4a`, `*.flac`, `*.wav`, `*.ogg` stay in `.gitignore`. Only `src/data/songs.json` (metadata) is committed. Covers and artist photos only if free or owner-made (`public/covers/` is ignored on purpose).
+- No accounts, payments, backend or API keys. Everything runs in the browser.
+- `base` is `/melodyn/` for `build` and `preview`, `/` for `dev`.
+- Commit and push after every change, conventional commits, no co-author.
+- `noindex` stays on the page (personal app).
+- Sample songs are generated in the browser (`src/lib/sample.js`), never shipped as files.
+
+## Map
+
+| Where | What |
+|---|---|
+| `src/lib/library.js` | Pure rules: ids, file-name parsing, merge, sort, group, search, shuffle, next and previous. Tested in `test/`. |
+| `src/lib/store.js` | IndexedDB (`songs`, `audio`, `covers`) and the storage meter. |
+| `src/lib/import.js` | Add songs: name rules plus tags from `music-metadata` (loaded only when adding). |
+| `src/lib/sample.js` | Four original songs rendered with `OfflineAudioContext`, saved as WAV. |
+| `src/lib/analyser.js` | Web Audio analyser for the bars. Attached once, only on demand. |
+| `src/context/` | `LibraryContext` (songs, favorites, playlists, recents, add and remove), `PlayerContext` (audio element, queue, repeat, shuffle, restore), `UIContext` (panels, history step for the big player). |
+| `src/hooks/` | `useMediaSession`, `useSleepTimer`, `useRoute` (hash routes). |
+| `vite.config.js` | Writes `dist/sw.js` after the build (app shell cache). |
+| `scripts/build-library.js` | `npm run library`: songs.json from `./audio`. |
+
+## Progress
+
+- **2026-12-23:** built from the Melodyn documentation (phases 1 to 3 plus the sleep timer and storage meter from phase 4). Home, Library (songs, artists, albums, sort), Artist, Album, Search, Playlists, Favorites, big player with record, bars and mist, mini player, Media Session, sleep timer, import into IndexedDB, sample songs, offline service worker, install manifest and icons. Checked in headless Chrome (play, pause, next, seek, favorites, playlists, search, import, offline reload, restore, no sideways scroll at 320 to 1280, axe clean) and WebKit at iPhone sizes (layout and import only; that WebKit build cannot decode audio). `store.js` keeps raw bytes when a browser cannot store Blobs in IndexedDB. Not done: lyrics and listening rooms (they need a server). Not tested on a real Android phone.
