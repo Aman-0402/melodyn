@@ -1,0 +1,15 @@
+node_modules
+dist
+.DS_Store
+*.log
+
+# Songs never go in this repository. They stay on your own computer and phone.
+audio/
+*.mp3
+*.m4a
+*.flac
+*.wav
+*.ogg
+*.aac
+*.opus
+public/covers/
