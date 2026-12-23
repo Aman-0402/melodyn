@@ -1,33 +1,43 @@
 [
   {
-    "id": "unknown-artist-bairan",
-    "title": "Bairan",
-    "artist": "Unknown artist",
+    "id": "anuv-jain-tu-keh-de-toh",
+    "title": "Tu Keh De Toh",
+    "artist": "Anuv Jain",
     "album": "",
-    "file": "Bairan.mp3",
-    "cover": "",
-    "duration": 151,
-    "stream": "music/Bairan.mp3"
-  },
-  {
-    "id": "unknown-artist-dilruba-dilnasheen",
-    "title": "Dilruba Dilnasheen",
-    "artist": "Unknown artist",
-    "album": "",
-    "file": "Dilruba Dilnasheen.mp3",
-    "cover": "",
-    "duration": 173,
-    "stream": "music/Dilruba%20Dilnasheen.mp3"
-  },
-  {
-    "id": "unknown-artist-hui-malang",
-    "title": "Hui Malang",
-    "artist": "Unknown artist",
-    "album": "",
-    "file": "Hui Malang.mp3",
+    "file": "Anuv Jain - Tu Keh De Toh.mp3",
     "cover": "",
     "duration": 192,
-    "stream": "music/Hui%20Malang.mp3"
+    "stream": "music/Anuv%20Jain%20-%20Tu%20Keh%20De%20Toh.mp3"
+  },
+  {
+    "id": "asees-kaur-hui-malang",
+    "title": "Hui Malang",
+    "artist": "Asees Kaur",
+    "album": "",
+    "file": "Asees Kaur - Hui Malang.mp3",
+    "cover": "",
+    "duration": 192,
+    "stream": "music/Asees%20Kaur%20-%20Hui%20Malang.mp3"
+  },
+  {
+    "id": "banjaare-bairan",
+    "title": "Bairan",
+    "artist": "Banjaare",
+    "album": "",
+    "file": "Banjaare - Bairan.mp3",
+    "cover": "",
+    "duration": 151,
+    "stream": "music/Banjaare%20-%20Bairan.mp3"
+  },
+  {
+    "id": "jasmine-sandlas-vailiyaan-de-sardaar",
+    "title": "Vailiyaan de Sardaar",
+    "artist": "Jasmine Sandlas",
+    "album": "",
+    "file": "Jasmine Sandlas - Vailiyaan de Sardaar.mp3",
+    "cover": "",
+    "duration": 194,
+    "stream": "music/Jasmine%20Sandlas%20-%20Vailiyaan%20de%20Sardaar.mp3"
   },
   {
     "id": "unknown-artist-khat",
@@ -40,24 +50,24 @@
     "stream": "music/Khat.mp3"
   },
   {
-    "id": "unknown-artist-malang-title-track",
-    "title": "Malang (Title Track)",
-    "artist": "Unknown artist",
-    "album": "",
-    "file": "Malang (Title Track).mp3",
-    "cover": "",
-    "duration": 287,
-    "stream": "music/Malang%20(Title%20Track).mp3"
-  },
-  {
-    "id": "unknown-artist-sheesha-aakhya-mai-aakh-ghali-jo-bairan",
+    "id": "mitta-ror-swara-verma-sheesha-aakhya-mai-aakh-ghali-jo-bairan",
     "title": "Sheesha (Aakhya Mai Aakh Ghali Jo Bairan)",
-    "artist": "Unknown artist",
+    "artist": "Mitta Ror & Swara Verma",
     "album": "",
-    "file": "Sheesha (Aakhya Mai Aakh Ghali Jo Bairan).mp3",
+    "file": "Mitta Ror & Swara Verma - Sheesha (Aakhya Mai Aakh Ghali Jo Bairan).mp3",
     "cover": "",
     "duration": 196,
-    "stream": "music/Sheesha%20(Aakhya%20Mai%20Aakh%20Ghali%20Jo%20Bairan).mp3"
+    "stream": "music/Mitta%20Ror%20%26%20Swara%20Verma%20-%20Sheesha%20(Aakhya%20Mai%20Aakh%20Ghali%20Jo%20Bairan).mp3"
+  },
+  {
+    "id": "rito-riba-dilruba-dilnasheen",
+    "title": "Dilruba Dilnasheen",
+    "artist": "Rito Riba",
+    "album": "",
+    "file": "Rito Riba - Dilruba Dilnasheen.mp3",
+    "cover": "",
+    "duration": 173,
+    "stream": "music/Rito%20Riba%20-%20Dilruba%20Dilnasheen.mp3"
   },
   {
     "id": "unknown-artist-tere-bina-piya",
@@ -70,23 +80,13 @@
     "stream": "music/Tere%20Bina%20Piya.mp3"
   },
   {
-    "id": "unknown-artist-tu-keh-de-toh",
-    "title": "Tu Keh De Toh",
-    "artist": "Unknown artist",
+    "id": "ved-sharma-malang-title-track",
+    "title": "Malang (Title Track)",
+    "artist": "Ved Sharma",
     "album": "",
-    "file": "Tu Keh De Toh.mp3",
+    "file": "Ved Sharma - Malang (Title Track).mp3",
     "cover": "",
-    "duration": 192,
-    "stream": "music/Tu%20Keh%20De%20Toh.mp3"
-  },
-  {
-    "id": "unknown-artist-vailiyaan-de-sardaar",
-    "title": "Vailiyaan de Sardaar",
-    "artist": "Unknown artist",
-    "album": "",
-    "file": "Vailiyaan de Sardaar.mp3",
-    "cover": "",
-    "duration": 194,
-    "stream": "music/Vailiyaan%20de%20Sardaar.mp3"
+    "duration": 287,
+    "stream": "music/Ved%20Sharma%20-%20Malang%20(Title%20Track).mp3"
   }
 ]
