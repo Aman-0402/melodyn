@@ -2,6 +2,7 @@ import { Disc3, Heart, Home, ListMusic, Search } from "lucide-react";
 import { useLibrary } from "../context/LibraryContext.jsx";
 import { go } from "../hooks/useRoute.js";
 import { AddSongs } from "./AddSongs.jsx";
+import { Logo } from "./Logo.jsx";
 
 const TABS = [
   { id: "", label: "Home", Icon: Home },
@@ -17,7 +18,7 @@ export function Sidebar({ route }) {
   return (
     <aside className="side">
       <button type="button" className="logo" onClick={() => go()} aria-label="Melodyn, home">
-        <span className="logo-disc" aria-hidden />
+        <Logo size={38} />
         Melodyn
       </button>
       <nav aria-label="Main">

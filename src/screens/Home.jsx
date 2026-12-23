@@ -2,6 +2,7 @@ import { Heart, Shuffle } from "lucide-react";
 import { Empty } from "../components/AddSongs.jsx";
 import { ArtistRow } from "../components/ArtistRow.jsx";
 import { CoverFlow } from "../components/CoverFlow.jsx";
+import { Logo } from "../components/Logo.jsx";
 import { SongList } from "../components/SongRow.jsx";
 import { useLibrary } from "../context/LibraryContext.jsx";
 import { usePlayer } from "../context/PlayerContext.jsx";
@@ -21,6 +22,10 @@ export function Home() {
   if (!songs.length)
     return (
       <div className="page">
+        <div className="brand-line">
+          <Logo size={32} />
+        <span>Melodyn</span>
+      </div>
         <h1 className="hello">{greeting()}</h1>
         <Empty title="Your music lives here">
           Melodyn plays songs you already own. Pick audio files from this phone and they stay inside the app, even offline. You can also try four sample songs made right here in the browser.
@@ -34,6 +39,10 @@ export function Home() {
   const flow = [...recent, ...all.filter((s) => !recent.some((r) => r.id === s.id))].slice(0, 14);
   return (
     <div className="page">
+      <div className="brand-line">
+        <Logo size={32} />
+        <span>Melodyn</span>
+      </div>
       <h1 className="hello">{greeting()}</h1>
       <div className="quick">
         <button type="button" className="btn primary" onClick={() => playList(all.map((s) => s.id), null, { shuffle: true })} disabled={!here.length}>
