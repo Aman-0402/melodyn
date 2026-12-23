@@ -275,7 +275,7 @@ export function PlayerProvider({ children }) {
   return (
     <Player.Provider value={value}>
       {children}
-      <audio ref={audioRef} preload="metadata" />
+      <audio ref={audioRef} preload="metadata" crossOrigin="anonymous" />
     </Player.Provider>
   );
 }

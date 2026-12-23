@@ -1,5 +1,6 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from "react";
 import songsFile from "../data/songs.json";
+import trendingFile from "../data/trending.json";
 import { forgetCover } from "../lib/art.js";
 import { importFiles } from "../lib/import.js";
 import { mergeSongs } from "../lib/library.js";
@@ -28,7 +29,9 @@ export function LibraryProvider({ children }) {
   const [notice, setNotice] = useState(null);
 
   const songs = useMemo(() => mergeSongs(songsFile, imported), [imported]);
-  const index = useMemo(() => new Map(songs.map((s) => [s.id, s])), [songs]);
+  // Trending songs only play Apple's 30 second preview. They stay out of "your songs" (shuffle, library, artists) but the player knows them.
+  const trending = useMemo(() => trendingFile.map((s) => ({ ...s, available: true, preview: true, onPhone: false, listed: false })), []);
+  const index = useMemo(() => new Map([...songs, ...trending].map((s) => [s.id, s])), [songs, trending]);
   const byId = useCallback((id) => index.get(id) ?? null, [index]);
 
   const say = useCallback((text) => setNotice({ text, at: Date.now() }), []);
@@ -109,7 +112,7 @@ export function LibraryProvider({ children }) {
   );
 
   const value = {
-    songs, byId, ready, favorites, isFavorite, toggleFavorite, playlists, createPlaylist, renamePlaylist, deletePlaylist, addToPlaylist, removeFromPlaylist,
+    songs, trending, byId, ready, favorites, isFavorite, toggleFavorite, playlists, createPlaylist, renamePlaylist, deletePlaylist, addToPlaylist, removeFromPlaylist,
     recents, pushRecent, addSongs, addSampleSongs, removeSong, progress, notice, say, liveBars, setLiveBars, usage, imported,
   };
   return <Library.Provider value={value}>{children}</Library.Provider>;

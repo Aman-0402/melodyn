@@ -3,6 +3,7 @@ import { Empty } from "../components/AddSongs.jsx";
 import { ArtistRow } from "../components/ArtistRow.jsx";
 import { CoverFlow } from "../components/CoverFlow.jsx";
 import { Logo } from "../components/Logo.jsx";
+import { Trending } from "../components/Trending.jsx";
 import { SongList } from "../components/SongRow.jsx";
 import { useLibrary } from "../context/LibraryContext.jsx";
 import { usePlayer } from "../context/PlayerContext.jsx";
@@ -33,7 +34,7 @@ export function Home() {
       </div>
     );
   const artists = groupSongs(songs, "artist");
-  const recent = recents.map(byId).filter((s) => s?.available).slice(0, 6);
+  const recent = recents.map(byId).filter((s) => s?.available && !s.preview).slice(0, 6);
   const all = sortSongs(here, "title");
   // Recently played first, then the rest, for the cover flow.
   const flow = [...recent, ...all.filter((s) => !recent.some((r) => r.id === s.id))].slice(0, 14);
@@ -64,6 +65,8 @@ export function Home() {
           <CoverFlow songs={flow} onPlay={(s) => playList(flow.map((r) => r.id), s.id)} />
         </section>
       )}
+
+      <Trending />
 
       {recent.length > 0 && (
         <section aria-labelledby="h-recent">

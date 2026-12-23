@@ -89,9 +89,15 @@ export function NowPlaying({ onArtist }) {
       <div className="meta">
         <div className="meta-text">
           <h2>{current.title}</h2>
-          <button type="button" className="link" onClick={() => onArtist(slug(current.artist))}>
-            {current.artist}
-          </button>
+          {current.preview ? (
+            <span className="link-plain">
+              {current.artist} · 30 second preview
+            </span>
+          ) : (
+            <button type="button" className="link" onClick={() => onArtist(slug(current.artist))}>
+              {current.artist}
+            </button>
+          )}
         </div>
         <button type="button" className="icon" onClick={() => openPicker(current)} aria-label="Add to a playlist">
           <ListPlus size={24} aria-hidden />

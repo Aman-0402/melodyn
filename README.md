@@ -31,6 +31,8 @@ Name each file `Artist - Title.mp3` (m4a, flac, wav and ogg work too). Then eith
 1. **On the phone:** open Melodyn, tap **Add songs** and pick the files. They are copied into the app's own storage (IndexedDB) and stay there. The artist and title come from the file name; the album, cover and length come from the tags inside the file.
 2. **Songs on the site (stream from the internet):** put your own songs in `public/music`, named `Artist - Title.mp3`, run `npm run library`, then commit and push. The list gets a `stream` address for each song, and every device that opens the site can play them with no files added. Songs that are also added on a phone play from the phone first, so they work offline.
 
+   **Trending (30 second previews):** `npm run trending` adds the next 10 songs of Apple's India Bollywood chart to `src/data/trending.json` (add `-- --chart global` for English songs, or `-- --search "Arijit Singh"` for any name). Each gets its cover (saved in `public/trending`), artists, album and Apple's own 30 second preview, which streams from Apple. No song file is downloaded or hosted. They show on Home under "Trending", and each song's menu links to the full song in Apple Music. Run it again for the next 10, then commit and push.
+
    **Albums:** songs whose files have no album tag get theirs from `public/music/albums.json` (`"Artist - Title": "Album name"`).
 
    **Covers:** put a picture named exactly like the song beside it (`Banjaare - Bairan.jpg`, `.png` or `.webp`, any capital letters) and run `npm run library`. It becomes that song's cover everywhere. A song with no picture gets a drawn cover.
