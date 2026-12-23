@@ -1,0 +1,20 @@
+/* Colours are variables on the root. The player sets --accent and --accent-2 from the cover of the song that is playing. */
+:root {
+  --bg: #0b0a12;
+  --bg-2: #14121f;
+  --card: #1a1828;
+  --card-2: #232136;
+  --line: rgba(255, 255, 255, 0.09);
+  --text: #f4f2fb;
+  --muted: #a9a5c0;
+  --accent: hsl(16 88% 62%);
+  --accent-2: hsl(256 80% 66%);
+  --on-accent: #120b10;
+  --danger: #ff7b8a;
+  --radius: 18px;
+  --nav-h: 64px;
+  --mini-h: 66px;
+  --font-display: "Syne", system-ui, sans-serif;
+  --font-body: "Figtree", system-ui, sans-serif;
+  color-scheme: dark;
+}
