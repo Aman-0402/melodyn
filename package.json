@@ -9,8 +9,7 @@
     "build": "vite build",
     "preview": "vite preview",
     "test": "node --test",
-    "library": "node scripts/build-library.js",
-    "trending": "node scripts/build-trending.js"
+    "library": "node scripts/build-library.js"
   },
   "dependencies": {
     "@fontsource/figtree": "^5.3.1",

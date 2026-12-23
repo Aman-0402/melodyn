@@ -1,10 +1,10 @@
 import { Heart, Play, Shuffle } from "lucide-react";
 import { Empty } from "../components/AddSongs.jsx";
 import { CoverArt } from "../components/CoverArt.jsx";
+import { tilt } from "../lib/tilt.js";
 import { ArtistRow } from "../components/ArtistRow.jsx";
 import { CoverFlow } from "../components/CoverFlow.jsx";
 import { Logo } from "../components/Logo.jsx";
-import { Trending } from "../components/Trending.jsx";
 import { SongList } from "../components/SongRow.jsx";
 import { useLibrary } from "../context/LibraryContext.jsx";
 import { usePlayer } from "../context/PlayerContext.jsx";
@@ -34,9 +34,12 @@ export function Home() {
         </Empty>
       </div>
     );
-  const pick = songOfTheDay(here); // full songs only, never a 30 second preview
+  const pick = songOfTheDay(here);
   const artists = groupSongs(songs, "artist");
-  const recent = recents.map(byId).filter((s) => s?.available && !s.preview).slice(0, 6);
+  const albums = groupSongs(here, "album");
+  const minutes = Math.round(here.reduce((t, s) => t + (s.duration || 0), 0) / 60);
+  const tally = `${here.length} ${here.length === 1 ? "song" : "songs"} · ${artists.length} ${artists.length === 1 ? "artist" : "artists"} · ${minutes >= 60 ? `${Math.floor(minutes / 60)} h ${minutes % 60} min` : `${minutes} min`} of music`;
+  const recent = recents.map(byId).filter((s) => s?.available).slice(0, 6);
   const all = sortSongs(here, "title");
   // Recently played first, then the rest, for the cover flow.
   const flow = [...recent, ...all.filter((s) => !recent.some((r) => r.id === s.id))].slice(0, 14);
@@ -47,6 +50,7 @@ export function Home() {
         <span>Melodyn</span>
       </div>
       <h1 className="hello">{greeting()}</h1>
+      <p className="tally">{tally}</p>
       <div className="quick">
         <button type="button" className="btn primary" onClick={() => playList(all.map((s) => s.id), null, { shuffle: true })} disabled={!here.length}>
           <Shuffle size={20} aria-hidden /> Shuffle all
@@ -77,6 +81,23 @@ export function Home() {
         <ArtistRow artists={artists} />
       </section>
 
+      {albums.length > 1 && (
+        <section aria-labelledby="h-albums">
+          <h2 id="h-albums">Albums</h2>
+          <ul className="album-row">
+            {albums.map((a) => (
+              <li key={a.slug}>
+                <button type="button" className="lean" {...tilt} onClick={() => go("album", a.slug)}>
+                  <CoverArt song={a.songs[0]} />
+                  <strong>{a.name}</strong>
+                  <small>{a.songs[0].artist}</small>
+                </button>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+
       {flow.length > 1 && (
         <section aria-labelledby="h-flow">
           <h2 id="h-flow">{recent.length ? "Jump back in" : "Flip through"}</h2>
@@ -100,8 +121,6 @@ export function Home() {
           </button>
         )}
       </section>
-
-      <Trending />
     </div>
   );
 }

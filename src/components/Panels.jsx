@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { Check, ExternalLink, Heart, ListPlus, Plus, Trash2, UserRound } from "lucide-react";
+import { Check, Heart, ListPlus, Plus, Trash2, UserRound } from "lucide-react";
 import { useLibrary } from "../context/LibraryContext.jsx";
 import { usePlayer } from "../context/PlayerContext.jsx";
 import { useUI } from "../context/UIContext.jsx";
@@ -32,13 +32,6 @@ export function SongMenu() {
               <UserRound size={20} aria-hidden /> Go to {shown.artist}
             </button>
           </li>
-          {shown.store && (
-            <li>
-              <a href={shown.store} target="_blank" rel="noreferrer" onClick={closeMenu}>
-                <ExternalLink size={20} aria-hidden /> Hear the full song in Apple Music
-              </a>
-            </li>
-          )}
           {shown.onPhone && (
             <li>
               <button type="button" className="danger" onClick={() => (closeMenu(), removeSong(shown.id))}>

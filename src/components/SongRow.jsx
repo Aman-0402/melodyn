@@ -24,7 +24,7 @@ export function SongRow({ song, onPlay, showArtist = true, trailing }) {
           <strong>{song.title}</strong>
           <small>{song.available ? (showArtist ? song.artist : song.album) : "Not on this phone yet"}</small>
         </span>
-        <span className="row-time">{song.preview ? "Preview" : song.duration ? formatTime(song.duration) : ""}</span>
+        <span className="row-time">{song.duration ? formatTime(song.duration) : ""}</span>
       </button>
       {trailing}
       <button type="button" className={`icon heart ${fav ? "on" : ""}`} onClick={() => toggleFavorite(song.id)} aria-pressed={fav} aria-label={fav ? `Remove ${song.title} from favorites` : `Add ${song.title} to favorites`}>
