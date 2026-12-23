@@ -20,7 +20,7 @@ function serviceWorker() {
         for (const name of readdirSync(dir)) {
           const path = join(dir, name);
           if (statSync(path).isDirectory()) walk(path);
-          else if (name !== "sw.js" && !/^music[\\/]/.test(relative(outDir, path))) files.push(relative(outDir, path).replaceAll("\\", "/"));
+          else if (name !== "sw.js" && !/^music[\\/].*\.(mp3|m4a|aac|flac|wav|ogg|oga|opus)$/i.test(relative(outDir, path))) files.push(relative(outDir, path).replaceAll("\\", "/"));
         }
       };
       walk(outDir);
@@ -41,7 +41,7 @@ self.addEventListener("activate", (e) => {
 self.addEventListener("fetch", (e) => {
   const req = e.request;
   // Songs stream straight from the network: they are big, and audio asks for byte ranges the cache cannot hold.
-  if (req.method !== "GET" || new URL(req.url).origin !== location.origin || req.headers.has("range") || req.url.includes("/music/")) return;
+  if (req.method !== "GET" || new URL(req.url).origin !== location.origin || req.headers.has("range") || /\\.(mp3|m4a|aac|flac|wav|ogg|oga|opus)$/i.test(new URL(req.url).pathname)) return;
   // Pages: the cached app shell (the app has one page). Files: cache first, then the network.
   const key = req.mode === "navigate" ? ${JSON.stringify(base)} : req;
   e.respondWith(
