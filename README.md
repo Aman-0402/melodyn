@@ -29,9 +29,11 @@ Melodyn is for one person. There are no accounts, no payments, no ads and no out
 Name each file `Artist - Title.mp3` (m4a, flac, wav and ogg work too). Then either:
 
 1. **On the phone:** open Melodyn, tap **Add songs** and pick the files. They are copied into the app's own storage (IndexedDB) and stay there. The artist and title come from the file name; the album, cover and length come from the tags inside the file.
-2. **From a computer, to give songs a proper list:** put the files in a folder called `audio` next to this project and run `npm run library`. It writes `src/data/songs.json` (id, title, artist, album, file, cover, duration). Songs in that list show up on every device with the app, and become playable on a phone once its file has been added there with **Add songs**.
+2. **Songs on the site (stream from the internet):** put your own songs in `public/music`, named `Artist - Title.mp3`, run `npm run library`, then commit and push. The list gets a `stream` address for each song, and every device that opens the site can play them with no files added. Songs that are also added on a phone play from the phone first, so they work offline.
 
-`audio/` and every `*.mp3`, `*.m4a`, `*.flac`, `*.wav` and `*.ogg` file are in `.gitignore`. Only the list is committed. Back up your audio folder yourself.
+   Limits: GitHub Pages sites are public and about 1 GB at most, and one file may not pass 100 MB. Anyone with the link can download what is in `public/music`, so only put in music you made or have the right to share. Hosted songs need a connection (they are not cached for offline).
+
+3. **Private list only:** `npm run library -- "D:/My Music"` lists songs from another folder without publishing them. Add the files on each phone with **Add songs**. The `audio/` folder is git-ignored, and so is every audio file outside `public/music`.
 
 > Use songs you made, bought, or that are free or royalty-free. Do not add music you have no right to copy.
 

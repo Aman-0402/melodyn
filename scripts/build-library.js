@@ -1,20 +1,21 @@
-// Builds src/data/songs.json from the audio files in ./audio (or the folder you pass).
+// Builds src/data/songs.json from the audio files in ./public/music (or the folder you pass).
 //
-//   npm run library                   reads ./audio
-//   npm run library -- "D:/My Music"  reads another folder
-//   npm run library -- --covers       also saves each song's embedded cover into public/covers (git-ignored)
+//   npm run library                   reads ./public/music: those songs are published and stream from the site
+//   npm run library -- "D:/My Music"  reads another folder: a list only, the files are added on each phone
+//   npm run library -- --covers       also saves each song's embedded cover into public/covers
 //
-// Files are named "Artist - Title.mp3". The audio itself is never copied anywhere and is never committed:
-// only the list (id, title, artist, album, file, cover, duration) goes in songs.json.
+// Files are named "Artist - Title.mp3". A song found in public/music gets a `stream` address, so every device
+// can play it over the internet. A song from any other folder is only listed, and its file is added by hand.
 import { mkdir, readdir, writeFile } from "node:fs/promises";
-import { extname, join, resolve } from "node:path";
+import { extname, join, relative, resolve, sep } from "node:path";
 import { parseFile, selectCover } from "music-metadata";
 import { parseFileName } from "../src/lib/library.js";
 
 const AUDIO = new Set([".mp3", ".m4a", ".aac", ".flac", ".wav", ".ogg", ".oga", ".opus"]);
 const args = process.argv.slice(2);
 const wantCovers = args.includes("--covers");
-const folder = resolve(args.find((a) => !a.startsWith("--")) ?? "audio");
+const folder = resolve(args.find((a) => !a.startsWith("--")) ?? "public/music");
+const hosted = folder === resolve("public/music");
 const out = resolve("src/data/songs.json");
 
 async function walk(dir) {
@@ -31,7 +32,7 @@ let files;
 try {
   files = await walk(folder);
 } catch {
-  console.error(`Could not read the folder ${folder}. Make one called "audio" and put your songs in it.`);
+  console.error(`Could not read the folder ${folder}. Make the folder public/music and put your songs in it.`);
   process.exit(1);
 }
 
@@ -63,9 +64,11 @@ for (const { path, name } of files.sort((a, b) => a.name.localeCompare(b.name)))
     await writeFile(resolve(`public/covers/${id}.${ext}`), picture.data);
     cover = `covers/${id}.${ext}`;
   }
-  songs.push({ id, title, artist, album: tags.common?.album ?? "", file: name, cover, duration: Math.round(tags.format?.duration ?? 0) });
+  const song = { id, title, artist, album: tags.common?.album ?? "", file: name, cover, duration: Math.round(tags.format?.duration ?? 0) };
+  if (hosted) song.stream = relative(folder, path).split(sep).map(encodeURIComponent).join("/").replace(/^/, "music/");
+  songs.push(song);
 }
 
 await writeFile(out, JSON.stringify(songs, null, 2) + "\n");
 console.log(`${songs.length} ${songs.length === 1 ? "song" : "songs"} written to src/data/songs.json from ${folder}`);
-if (!songs.length) console.log("No audio files found. Put files named like \"Artist - Title.mp3\" in the audio folder.");
+if (!songs.length) console.log("No audio files found. Put files named like \"Artist - Title.mp3\" in public/music.");

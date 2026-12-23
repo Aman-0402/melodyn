@@ -3,7 +3,7 @@ dist
 .DS_Store
 *.log
 
-# Songs never go in this repository. They stay on your own computer and phone.
+# Songs stay private unless they are in public/music, the one folder that is published with the site.
 audio/
 *.mp3
 *.m4a
@@ -12,4 +12,4 @@ audio/
 *.ogg
 *.aac
 *.opus
-public/covers/
+!public/music/**

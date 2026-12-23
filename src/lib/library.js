@@ -41,9 +41,9 @@ export function mergeSongs(listed, imported) {
   const out = new Map();
   for (const s of listed) {
     const have = byFile.get(s.file) ?? byId.get(s.id);
-    out.set(s.id, { album: "", cover: "", duration: 0, ...s, ...(have ? { ...have, ...definedOnly(s) } : {}), id: have ? have.id : s.id, available: Boolean(have), listed: true });
+    out.set(s.id, { album: "", cover: "", duration: 0, ...s, ...(have ? { ...have, ...definedOnly(s) } : {}), id: have ? have.id : s.id, available: Boolean(have) || Boolean(s.stream), onPhone: Boolean(have), listed: true });
   }
-  for (const s of imported) if (![...out.values()].some((x) => x.id === s.id)) out.set(s.id, { album: "", cover: "", duration: 0, ...s, available: true, listed: false });
+  for (const s of imported) if (![...out.values()].some((x) => x.id === s.id)) out.set(s.id, { album: "", cover: "", duration: 0, ...s, available: true, onPhone: true, listed: false });
   return [...out.values()];
 }
 

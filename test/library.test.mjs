@@ -166,3 +166,14 @@ test("lyrics tags become text", () => {
   assert.equal(lyricsFromTags([{ syncText: [{ timestamp: 65500, text: "late" }] }]), "[01:05.50]late");
   assert.equal(lyricsFromTags([]), "");
 });
+
+test("a song with a stream address plays without a file on the phone, and cannot be removed from it", () => {
+  const listed = [{ id: "a-b", title: "B", artist: "A", file: "A - B.mp3", stream: "music/A%20-%20B.mp3" }];
+  const [song] = mergeSongs(listed, []);
+  assert.equal(song.available, true);
+  assert.equal(song.onPhone, false);
+  const [kept] = mergeSongs(listed, [{ id: "a-b", title: "B", artist: "A", file: "A - B.mp3" }]);
+  assert.equal(kept.onPhone, true);
+  const [waiting] = mergeSongs([{ id: "c-d", title: "D", artist: "C", file: "C - D.mp3" }], []);
+  assert.equal(waiting.available, false);
+});

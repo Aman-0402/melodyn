@@ -32,7 +32,7 @@ export function SongMenu() {
               <UserRound size={20} aria-hidden /> Go to {shown.artist}
             </button>
           </li>
-          {shown.available && (
+          {shown.onPhone && (
             <li>
               <button type="button" className="danger" onClick={() => (closeMenu(), removeSong(shown.id))}>
                 <Trash2 size={20} aria-hidden /> Remove from this phone

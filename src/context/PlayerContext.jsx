@@ -45,14 +45,16 @@ export function PlayerProvider({ children }) {
       const mine = ++token.current;
       const blob = await getAudio(id).catch(() => null);
       if (mine !== token.current) return false;
-      if (!blob) {
+      const stream = byId(id)?.stream;
+      if (!blob && !stream) {
         say("That song is not on this phone yet. Add its file from the Library.");
         setPlaying(false);
         return false;
       }
       if (url.current) URL.revokeObjectURL(url.current);
-      url.current = URL.createObjectURL(blob);
-      audio.src = url.current;
+      url.current = blob ? URL.createObjectURL(blob) : null;
+      // A copy on the phone plays offline; otherwise the song streams from the site, in pieces as it plays.
+      audio.src = blob ? url.current : new URL(stream, document.baseURI).href;
       audio.volume = latest.current.volume;
       setPosition(startAt);
       setDuration(0);
@@ -67,7 +69,7 @@ export function PlayerProvider({ children }) {
       }
       return true;
     },
-    [pushRecent, say],
+    [pushRecent, say, byId],
   );
 
   const go = useCallback(
