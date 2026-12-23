@@ -31,6 +31,8 @@ Name each file `Artist - Title.mp3` (m4a, flac, wav and ogg work too). Then eith
 1. **On the phone:** open Melodyn, tap **Add songs** and pick the files. They are copied into the app's own storage (IndexedDB) and stay there. The artist and title come from the file name; the album, cover and length come from the tags inside the file.
 2. **Songs on the site (stream from the internet):** put your own songs in `public/music`, named `Artist - Title.mp3`, run `npm run library`, then commit and push. The list gets a `stream` address for each song, and every device that opens the site can play them with no files added. Songs that are also added on a phone play from the phone first, so they work offline.
 
+   **Albums:** songs whose files have no album tag get theirs from `public/music/albums.json` (`"Artist - Title": "Album name"`).
+
    **Covers:** put a picture named exactly like the song beside it (`Banjaare - Bairan.jpg`, `.png` or `.webp`, any capital letters) and run `npm run library`. It becomes that song's cover everywhere. A song with no picture gets a drawn cover.
 
    Limits: GitHub Pages sites are public and about 1 GB at most, and one file may not pass 100 MB. Anyone with the link can download what is in `public/music`, so only put in music you made or have the right to share. Hosted songs need a connection (they are not cached for offline).

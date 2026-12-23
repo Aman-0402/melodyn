@@ -3,11 +3,12 @@
 //   npm run library                   reads ./public/music: those songs are published and stream from the site
 //   npm run library -- "D:/My Music"  reads another folder: a list only, the files are added on each phone
 //   npm run library -- --covers       also saves each song's embedded cover into public/covers
+//   Songs with no album tag get one from albums.json in the same folder ("Artist - Title": "Album").
 //   A picture named like the song (Artist - Title.jpg, .png or .webp), beside it or in public/covers, is its cover.
 //
 // Files are named "Artist - Title.mp3". A song found in public/music gets a `stream` address, so every device
 // can play it over the internet. A song from any other folder is only listed, and its file is added by hand.
-import { existsSync, readdirSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { mkdir, readdir, writeFile } from "node:fs/promises";
 import { basename, dirname, extname, join, relative, resolve, sep } from "node:path";
 import { parseFile, selectCover } from "music-metadata";
@@ -30,6 +31,10 @@ async function walk(dir) {
   }
   return found;
 }
+
+// public/music/albums.json: { "Artist - Title": "Album name" } for songs whose files carry no album tag.
+const albumsFile = join(folder, "albums.json");
+const albums = existsSync(albumsFile) ? Object.fromEntries(Object.entries(JSON.parse(readFileSync(albumsFile, "utf8"))).map(([k, v]) => [k.toLowerCase(), v])) : {};
 
 const lists = new Map();
 /** The picture named like a song (same name, any case of .jpg .jpeg .png .webp), if one sits beside it or in public/covers. */
@@ -81,7 +86,7 @@ for (const { path, name } of files.sort((a, b) => a.name.localeCompare(b.name)))
     await writeFile(resolve(`public/covers/${id}.${ext}`), picture.data);
     cover = `covers/${id}.${ext}`;
   }
-  const song = { id, title, artist, album: tags.common?.album ?? "", file: name, cover, duration: Math.round(tags.format?.duration ?? 0) };
+  const song = { id, title, artist, album: tags.common?.album || albums[basename(name, extname(name)).toLowerCase()] || "", file: name, cover, duration: Math.round(tags.format?.duration ?? 0) };
   if (hosted) song.stream = relative(folder, path).split(sep).map(encodeURIComponent).join("/").replace(/^/, "music/");
   songs.push(song);
 }
