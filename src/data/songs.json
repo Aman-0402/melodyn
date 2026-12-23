@@ -1,1 +1,12 @@
-[]
+[
+  {
+    "id": "unknown-artist-bairan",
+    "title": "bairan",
+    "artist": "Unknown artist",
+    "album": "",
+    "file": "bairan.mp3",
+    "cover": "",
+    "duration": 150,
+    "stream": "music/bairan.mp3"
+  }
+]
