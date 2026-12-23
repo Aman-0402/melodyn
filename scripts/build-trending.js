@@ -28,7 +28,9 @@ if (!chart) {
 
 const file = resolve("src/data/trending.json");
 const have = JSON.parse(await readFile(file, "utf8").catch(() => "[]"));
-const known = new Set(have.map((s) => s.trackId));
+// Songs taken out by hand are listed in trending-skip.json so they do not come back.
+const skipped = JSON.parse(await readFile(resolve("src/data/trending-skip.json"), "utf8").catch(() => "{}")).skip ?? [];
+const known = new Set([...have.map((s) => s.trackId), ...skipped]);
 
 const get = async (url) => {
   const res = await fetch(url, { headers: { "user-agent": "melodyn-trending" } });

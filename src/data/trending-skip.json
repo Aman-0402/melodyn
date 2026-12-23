@@ -1,0 +1,7 @@
+{
+  "note": "Track ids that npm run trending must never add again.",
+  "skip": [
+    6794692939,
+    6828984582
+  ]
+}
