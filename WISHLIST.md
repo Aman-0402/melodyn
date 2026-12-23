@@ -1,0 +1,64 @@
+# Wishlist: the "barian mix" playlist
+
+Song names read from the YouTube Music playlist `PLijhiG8vA1Mqauw1NFr-edOx5fRDq4Csl` on 2026-12-23 (58 songs; the page gave titles, mostly without artists, and may show only the first batch).
+
+To add one: put your own file in `public/music` named `Artist - Title.mp3` (a picture with the same name is its cover), run `npm run library`, then commit and push. `[x]` means it is already in the app.
+
+- [x] Bairan
+- [x] Aarzu
+- [x] Aur Kya Chahiye
+- [x] The Last Letter
+- [x] Zulfein
+- [ ] Sun Saawariya
+- [ ] Aashiq Awara
+- [ ] Bargad
+- [ ] Paheli
+- [ ] Pehli Nazar
+- [ ] Kehne Lagaa
+- [ ] Farebi
+- [ ] Kaahe Mose
+- [ ] Nasamajh
+- [ ] Main Aur Tu (from "Dhurandhar The Revenge", feat. Reble)
+- [ ] Goodbye
+- [ ] Bye
+- [ ] Chaand Sa Tu
+- [ ] Mirage
+- [ ] Khwab
+- [ ] Mojj
+- [ ] Naam Chale
+- [ ] Lamha Lamha (from "Aspirants: S3")
+- [ ] Teri Hasi
+- [ ] Tera Yu Jaana
+- [ ] Anyayo
+- [ ] Jaadugar
+- [ ] Kanha (Thumri)
+- [ ] Teri Yaad
+- [ ] Qaabu
+- [ ] Beqadaran (Reimagined Version)
+- [ ] Lajawab
+- [ ] Ji Huzoor
+- [ ] Chalo Door Kahin (Reprise)
+- [ ] Taaron Se
+- [ ] Nahi
+- [ ] Status
+- [ ] The Last Talk
+- [ ] Suno Dil Ki
+- [ ] Mera Thikana
+- [ ] Suroor
+- [ ] Kavi
+- [ ] Lay Jaa
+- [ ] Nidarr
+- [ ] 2 Step
+- [ ] Dooriyan
+- [ ] Loon
+- [ ] Yaadein
+- [ ] Haseen
+- [ ] Asal Mein
+- [ ] Ghar Hai Kahan
+- [ ] Aakhir Kyu
+- [ ] Aakh Ye Taalibaani
+- [ ] Gulaab
+- [ ] Guzara
+- [ ] Pyar Ki Si
+- [ ] Bin Tere (Lo-Fi Remix)
+- [ ] Naina Bawre

@@ -8,6 +8,7 @@ import { usePlayer } from "../context/PlayerContext.jsx";
 import { go } from "../hooks/useRoute.js";
 import { formatSize, groupSongs, sortSongs } from "../lib/library.js";
 import { tilt } from "../lib/tilt.js";
+import credits from "../data/credits.json";
 import { builtAt, checkForUpdate } from "../lib/update.js";
 import { readPrefs, writePrefs } from "../lib/prefs.js";
 
@@ -76,6 +77,27 @@ function OpeningOptions() {
   );
 }
 
+/** Songs released under Creative Commons licenses must name their makers and license; this is that list. */
+function Credits() {
+  if (!credits.length) return null;
+  return (
+    <section className="storage credits" aria-labelledby="h-credits">
+      <h2 id="h-credits">Free music credits</h2>
+      <p className="hint">These songs are shared under Creative Commons licenses. Thank you to the people who made them.</p>
+      <ul>
+        {credits.map((c) => (
+          <li key={c.id}>
+            <strong>{c.title}</strong> by {c.by}.{" "}
+            <a href={c.licenseUrl || c.source} target="_blank" rel="noreferrer">{c.license}</a>
+            {" · "}
+            <a href={c.source} target="_blank" rel="noreferrer">Source</a>
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}
+
 function Storage() {
   const { usage: getUsage, imported, songs, liveBars, setLiveBars, ready } = useLibrary();
   const [u, setU] = useState(null);
@@ -122,6 +144,7 @@ export function Library() {
         <h1>Library</h1>
         <Empty title="No songs yet">Add audio files named like “Artist - Title.mp3”. Melodyn reads the artist, title, album and cover from them.</Empty>
         <Storage />
+      <Credits />
       <OpeningOptions />
       <AppVersion />
       </div>
@@ -184,6 +207,7 @@ export function Library() {
         </ul>
       )}
       <Storage />
+      <Credits />
       <OpeningOptions />
       <AppVersion />
     </div>

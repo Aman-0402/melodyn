@@ -393,3 +393,9 @@ small { color: var(--muted); }
   .daily-text strong { font-size: 1.6rem; }
   .daily-text small { font-size: 1.05rem; }
 }
+
+/* Free music credits */
+.credits ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.credits li { color: var(--muted); font-size: 0.95rem; line-height: 1.45; }
+.credits li strong { color: var(--text); }
+.credits a { color: var(--accent); text-underline-offset: 3px; }

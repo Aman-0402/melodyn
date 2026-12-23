@@ -10,6 +10,16 @@
     "stream": "music/Anuv%20Jain%20-%20Tu%20Keh%20De%20Toh.mp3"
   },
   {
+    "id": "arijit-singh-sachin-jigar-phir-aur-kya-chahiye-dj-chetas-remix",
+    "title": "Phir Aur Kya Chahiye (DJ Chetas Remix)",
+    "artist": "Arijit Singh & Sachin-Jigar",
+    "album": "Zara Hatke Zara Bachke",
+    "file": "Arijit Singh & Sachin-Jigar - Phir Aur Kya Chahiye (DJ Chetas Remix).mp3",
+    "cover": "music/Arijit%20Singh%20%26%20Sachin-Jigar%20-%20Phir%20Aur%20Kya%20Chahiye%20(DJ%20Chetas%20Remix).jpg",
+    "duration": 243,
+    "stream": "music/Arijit%20Singh%20%26%20Sachin-Jigar%20-%20Phir%20Aur%20Kya%20Chahiye%20(DJ%20Chetas%20Remix).mp3"
+  },
+  {
     "id": "asees-kaur-hui-malang",
     "title": "Hui Malang",
     "artist": "Asees Kaur",
@@ -40,6 +50,26 @@
     "stream": "music/Jasmine%20Sandlas%20-%20Vailiyaan%20de%20Sardaar.mp3"
   },
   {
+    "id": "maan-panu-the-last-letter",
+    "title": "The Last Letter",
+    "artist": "Maan Panu",
+    "album": "The Last Letter - Single",
+    "file": "Maan Panu - The Last Letter.mp3",
+    "cover": "music/Maan%20Panu%20-%20The%20Last%20Letter.jpg",
+    "duration": 168,
+    "stream": "music/Maan%20Panu%20-%20The%20Last%20Letter.mp3"
+  },
+  {
+    "id": "mehul-mahesh-dj-aynik-zulfein",
+    "title": "Zulfein",
+    "artist": "Mehul Mahesh & Dj AYnik",
+    "album": "Zulfein - Single",
+    "file": "Mehul Mahesh & Dj AYnik - Zulfein.mp3",
+    "cover": "music/Mehul%20Mahesh%20%26%20Dj%20AYnik%20-%20Zulfein.jpg",
+    "duration": 199,
+    "stream": "music/Mehul%20Mahesh%20%26%20Dj%20AYnik%20-%20Zulfein.mp3"
+  },
+  {
     "id": "mitta-ror-swara-verma-sheesha-aakhya-mai-aakh-ghali-jo-bairan",
     "title": "Sheesha (Aakhya Mai Aakh Ghali Jo Bairan)",
     "artist": "Mitta Ror & Swara Verma",
@@ -58,6 +88,16 @@
     "cover": "music/Navjot%20Ahuja%20-%20Khat.jpg",
     "duration": 296,
     "stream": "music/Navjot%20Ahuja%20-%20Khat.mp3"
+  },
+  {
+    "id": "noor-khan-madhurxo-aarzu",
+    "title": "Aarzu",
+    "artist": "Noor, Khan & Madhurxo",
+    "album": "Aarzu",
+    "file": "Noor, Khan & Madhurxo - Aarzu.mp3",
+    "cover": "music/Noor%2C%20Khan%20%26%20Madhurxo%20-%20Aarzu.jpg",
+    "duration": 226,
+    "stream": "music/Noor%2C%20Khan%20%26%20Madhurxo%20-%20Aarzu.mp3"
   },
   {
     "id": "rito-riba-dilruba-dilnasheen",
