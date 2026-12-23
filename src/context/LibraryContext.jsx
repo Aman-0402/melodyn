@@ -64,7 +64,9 @@ export function LibraryProvider({ children }) {
       const result = await importFiles(files, (done, total, name) => setProgress({ done, total, name }));
       await refresh();
       setProgress(null);
-      const bits = [`${result.kept.length} ${result.kept.length === 1 ? "song" : "songs"} added`];
+      const bits = result.kept.length || !result.lyrics ? [`${result.kept.length} ${result.kept.length === 1 ? "song" : "songs"} added`] : [];
+      if (result.lyrics) bits.push(`${result.lyrics} ${result.lyrics === 1 ? "lyrics file" : "lyrics files"} matched`);
+      if (result.orphanLyrics) bits.push(`${result.orphanLyrics} lyrics without a song of the same name`);
       if (result.skipped) bits.push(`${result.skipped} not audio`);
       if (result.failed) bits.push(`${result.failed} could not be read`);
       say(bits.join(", "));

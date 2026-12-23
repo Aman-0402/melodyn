@@ -1,19 +1,22 @@
 // Songs on this phone: three IndexedDB stores, so audio never has to go through a server or the repository.
 //   songs  -> what the library needs to list a song (no audio)
 //   audio  -> the file itself, as a Blob
-//   covers -> album art, as a Blob (optional)
+//   covers -> album art, as a Blob (optional); artist photos live here too, under "artist:<slug>"
+//   lyrics -> words of a song as text, plain or with [mm:ss.xx] times (optional)
 const NAME = "melodyn";
-const STORES = ["songs", "audio", "covers"];
+const STORES = ["songs", "audio", "covers", "lyrics"];
 
 let opened;
 function open() {
   opened ??= new Promise((resolve, reject) => {
-    const req = indexedDB.open(NAME, 1);
+    const req = indexedDB.open(NAME, 2);
     req.onupgradeneeded = () => {
       const db = req.result;
-      db.createObjectStore("songs", { keyPath: "id" });
-      db.createObjectStore("audio");
-      db.createObjectStore("covers");
+      // Version 1 had three stores; version 2 adds lyrics. Existing songs stay untouched.
+      if (!db.objectStoreNames.contains("songs")) db.createObjectStore("songs", { keyPath: "id" });
+      if (!db.objectStoreNames.contains("audio")) db.createObjectStore("audio");
+      if (!db.objectStoreNames.contains("covers")) db.createObjectStore("covers");
+      if (!db.objectStoreNames.contains("lyrics")) db.createObjectStore("lyrics");
     };
     req.onsuccess = () => resolve(req.result);
     req.onerror = () => reject(req.error);
@@ -67,23 +70,43 @@ export const listSongs = () => run(["songs"], "readonly", (songs) => wrap(songs.
 export const getAudio = (id) => run(["audio"], "readonly", (audio) => wrap(audio.get(id))).then(unpack);
 export const getCover = (id) => run(["covers"], "readonly", (covers) => wrap(covers.get(id))).then(unpack);
 
-export async function saveSong(meta, audioBlob, coverBlob) {
+export const getLyrics = (id) => run(["lyrics"], "readonly", (lyrics) => wrap(lyrics.get(id))).then((v) => v ?? "");
+export const getArtistPhoto = (slug) => getCover(`artist:${slug}`);
+
+/** Saves the words of a song, or removes them when `text` is empty. */
+export const saveLyrics = (id, text) =>
+  run(["lyrics"], "readwrite", async (lyrics) => {
+    if (text?.trim()) lyrics.put(text, id);
+    else lyrics.delete(id);
+  });
+
+export async function saveArtistPhoto(slug, blob) {
+  const packed = await pack(blob, await canKeepBlobs());
+  return run(["covers"], "readwrite", async (covers) => {
+    if (packed) covers.put(packed, `artist:${slug}`);
+    else covers.delete(`artist:${slug}`);
+  });
+}
+
+export async function saveSong(meta, audioBlob, coverBlob, lyricsText = "") {
   const ok = await canKeepBlobs();
   const [a, c] = await Promise.all([pack(audioBlob, ok), pack(coverBlob, ok)]);
-  return run(STORES, "readwrite", async (songs, audio, covers) => {
+  return run(STORES, "readwrite", async (songs, audio, covers, lyrics) => {
     songs.put(meta);
     audio.put(a, meta.id);
     if (c) covers.put(c, meta.id);
     else covers.delete(meta.id);
+    if (lyricsText.trim()) lyrics.put(lyricsText, meta.id);
   });
 }
 
 export function removeSongs(ids) {
-  return run(STORES, "readwrite", async (songs, audio, covers) => {
+  return run(STORES, "readwrite", async (songs, audio, covers, lyrics) => {
     for (const id of ids) {
       songs.delete(id);
       audio.delete(id);
       covers.delete(id);
+      lyrics.delete(id);
     }
   });
 }

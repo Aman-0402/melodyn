@@ -154,6 +154,31 @@ export function PlayerProvider({ children }) {
     writePrefs({ volume: value });
   }, []);
 
+  /** Jump to a place in the queue. */
+  const jump = useCallback(
+    (i) => {
+      const q = latest.current.queue;
+      if (q.order[i]) go(q.order, q.base, i);
+    },
+    [go],
+  );
+  /** Take a song out of the queue (not the one playing). */
+  const dequeue = useCallback((i) => {
+    setQueue((q) => {
+      if (i === q.index || !q.order[i]) return q;
+      const id = q.order[i];
+      return { base: q.base.filter((x) => x !== id), order: q.order.filter((_, k) => k !== i), index: i < q.index ? q.index - 1 : q.index };
+    });
+  }, []);
+  const lastVolume = useRef(1);
+  const toggleMute = useCallback(() => {
+    const v = latest.current.volume;
+    if (v > 0) {
+      lastVolume.current = v;
+      setVolume(0);
+    } else setVolume(lastVolume.current || 1);
+  }, [setVolume]);
+
   const toggleShuffle = useCallback(() => {
     const on = !latest.current.shuffle;
     setShuffle(on);
@@ -243,7 +268,7 @@ export function PlayerProvider({ children }) {
 
   const value = {
     audioRef, current, playing, position, duration: duration || current?.duration || 0, volume, shuffle, repeat, queue, playList, toggle, play, pause,
-    next: () => next(false), prev, seek, setVolume, toggleShuffle, cycleRepeat, sleep: sleepTimer,
+    next: () => next(false), prev, seek, setVolume, toggleMute, jump, dequeue, toggleShuffle, cycleRepeat, sleep: sleepTimer,
   };
   return (
     <Player.Provider value={value}>

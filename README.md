@@ -12,7 +12,12 @@ Melodyn is for one person. There are no accounts, no payments, no ads and no out
 - **Playlists and Favorites:** make playlists, add songs from any song's ⋮ menu, tap the heart for Favorites.
 - **Artists and albums:** built from the artist and album of each song. A row of round artist photos on Home, an artist page with their songs, and albums as sections.
 - **Search:** find a song, artist or album as you type. Works offline.
-- **Now playing:** a turning record with the cover as its label, bars that move with the music, a seek bar, and a colour mist that follows the cover.
+- **Now playing:** a 3D turntable. The record turns with the cover as its label, the tonearm sets down when a song plays and creeps toward the middle as it goes, and the whole thing leans toward your pointer (or tilts a little with the phone). Bars move with the music, and a colour mist follows the cover.
+- **Lyrics:** words with times (`[00:12.50] ...`) light up line by line as the song plays and scroll by themselves; tap a line to jump there. Plain words scroll like text. Add them by pasting, by a `.lrc` file named like the song (pick it together with the songs in **Add songs**), or they are read from the song's own tags.
+- **Up next:** see the queue, tap to jump, take songs out.
+- **Big screens:** pages on the left, the player always on the right with a volume slider, and keys: Space play or pause, ← → seek 5 s, Shift with ← → previous or next, ↑ ↓ volume, M mute, S shuffle, R repeat, / search.
+- **Cover flow:** on Home, flip through your covers in 3D. Artist and album cards lean toward the pointer.
+- **Artist photos:** open an artist and tap the camera to pick a photo from your phone. It is kept on the phone only.
 - **Background play:** title, artist, cover and the play, pause, next, previous and seek buttons appear on the Android lock screen and notification shade (Media Session).
 - **Remembers:** the last song and where it stopped, volume, shuffle, repeat, favorites and playlists.
 - **Offline:** an installed app opens with no network, and added songs are already on the phone. The Library screen shows how much room they use.
@@ -67,4 +72,4 @@ scripts/build-library.js
 - **The bars use Web Audio**, which on some phones can pause playback when the screen is off. If that happens, turn off **Bars that follow the music** in Library.
 - **Songs live in the browser's storage.** Clearing site data deletes them. The app asks the browser to keep the data, but a phone that is very low on space may still free it.
 - **Not built:** synced lyrics and listening rooms. Both need a server, and Melodyn has none.
-- Artist photos are only shown if you add them as `public/artists/<artist-slug>.webp` (slug = lowercase artist name with dashes). Otherwise the cover of one of the artist's songs is used.
+- An artist photo is the one you pick in the app, else `public/artists/<artist-slug>.webp` if the repository has one (slug = lowercase artist name with dashes), else the cover of one of their songs.

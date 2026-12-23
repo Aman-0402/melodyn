@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { artistPhoto, loadCover } from "../lib/art.js";
 import { hueOf, initials } from "../lib/library.js";
+import { loadPhoto, onPhotoChange } from "../lib/photos.js";
 
 /** A song's cover picture, or a drawn stand-in with the same colours every time. */
 export function CoverArt({ song, name, className = "" }) {
@@ -24,11 +25,22 @@ export function CoverArt({ song, name, className = "" }) {
   );
 }
 
-/** A round artist photo: the one in public/artists if there is one, else the cover of one of their songs. */
+/** A round artist photo: the one picked on this phone, else public/artists/<slug>.webp, else the cover of one of their songs. */
 export function ArtistPhoto({ artist, className = "" }) {
-  const [photo, setPhoto] = useState(() => __ARTIST_PHOTOS__.includes(artist.slug));
-  useEffect(() => setPhoto(__ARTIST_PHOTOS__.includes(artist.slug)), [artist.slug]);
-  if (photo)
-    return <img className={`cover ${className}`} src={artistPhoto(artist.slug)} alt="" draggable="false" onError={() => setPhoto(false)} />;
+  const [own, setOwn] = useState(null);
+  const [file, setFile] = useState(() => __ARTIST_PHOTOS__.includes(artist.slug));
+  useEffect(() => {
+    let on = true;
+    setFile(__ARTIST_PHOTOS__.includes(artist.slug));
+    const read = () => loadPhoto(artist.slug).then((u) => on && setOwn(u));
+    read();
+    const off = onPhotoChange((slug) => slug === artist.slug && read());
+    return () => {
+      on = false;
+      off();
+    };
+  }, [artist.slug]);
+  if (own) return <img className={`cover ${className}`} src={own} alt="" draggable="false" />;
+  if (file) return <img className={`cover ${className}`} src={artistPhoto(artist.slug)} alt="" draggable="false" onError={() => setFile(false)} />;
   return <CoverArt song={artist.songs[0]} name={artist.name} className={className} />;
 }

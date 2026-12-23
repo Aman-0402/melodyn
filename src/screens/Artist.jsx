@@ -1,9 +1,11 @@
-import { ChevronLeft, Play, Shuffle } from "lucide-react";
+import { useRef } from "react";
+import { Camera, ChevronLeft, Play, Shuffle } from "lucide-react";
 import { ArtistPhoto } from "../components/CoverArt.jsx";
 import { SongList } from "../components/SongRow.jsx";
 import { useLibrary } from "../context/LibraryContext.jsx";
 import { usePlayer } from "../context/PlayerContext.jsx";
 import { back } from "../hooks/useRoute.js";
+import { setPhoto, shrinkPhoto } from "../lib/photos.js";
 import { groupSongs, slug, sortSongs } from "../lib/library.js";
 
 export function Missing({ what }) {
@@ -21,8 +23,9 @@ export function Missing({ what }) {
 }
 
 export function Artist({ id }) {
-  const { songs, ready } = useLibrary();
+  const { songs, ready, say } = useLibrary();
   const { playList } = usePlayer();
+  const pick = useRef(null);
   if (!ready) return <div className="page" />;
   const artist = groupSongs(songs, "artist").find((a) => a.slug === id);
   if (!artist) return <Missing what="Artist" />;
@@ -35,7 +38,27 @@ export function Artist({ id }) {
         <ChevronLeft size={22} aria-hidden /> Back
       </button>
       <header className="artist-head">
-        <ArtistPhoto artist={artist} className="round" />
+        <button type="button" className="photo-btn" onClick={() => pick.current.click()} aria-label={`Change the photo of ${artist.name}`}>
+          <ArtistPhoto artist={artist} className="round" />
+          <span><Camera size={18} aria-hidden /></span>
+        </button>
+        <input
+          ref={pick}
+          type="file"
+          accept="image/*"
+          hidden
+          onChange={async (e) => {
+            const f = e.target.files[0];
+            e.target.value = "";
+            if (!f) return;
+            try {
+              await setPhoto(artist.slug, await shrinkPhoto(f));
+              say(`Photo changed for ${artist.name}`);
+            } catch {
+              say("That picture could not be read.");
+            }
+          }}
+        />
         <div>
           <h1>{artist.name}</h1>
           <p>{artist.count} {artist.count === 1 ? "song" : "songs"}{albums.length > 1 ? `, ${albums.length} albums` : ""}</p>

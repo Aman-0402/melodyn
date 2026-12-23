@@ -138,3 +138,31 @@ test("a WAV file has the right header and size", () => {
   assert.equal(v.getInt16(46, true), 0x7fff);
   assert.equal(v.getInt16(48, true), -0x8000);
 });
+
+import { activeLine, lyricsFromTags, parseLyrics } from "../src/lib/lyrics.js";
+
+test("synced lyrics are read in time order, with tags and offset handled", () => {
+  const out = parseLyrics("[ar:Someone]\n[offset:+500]\n[00:12.00]Second line\n[00:05.50][01:00.00]First and last\n");
+  assert.equal(out.synced, true);
+  assert.deepEqual(out.lines.map((l) => [l.time, l.text]), [[6, "First and last"], [12.5, "Second line"], [60.5, "First and last"]]);
+});
+
+test("plain lyrics keep their lines and lose blank edges", () => {
+  const out = parseLyrics("\n\nLine one\n\nLine two\n\n");
+  assert.equal(out.synced, false);
+  assert.deepEqual(out.lines.map((l) => l.text), ["Line one", "", "Line two"]);
+});
+
+test("the active line follows the clock", () => {
+  const lines = [{ time: 2 }, { time: 5 }, { time: 9 }];
+  assert.equal(activeLine(lines, 1), -1);
+  assert.equal(activeLine(lines, 2), 0);
+  assert.equal(activeLine(lines, 8.9), 1);
+  assert.equal(activeLine(lines, 100), 2);
+});
+
+test("lyrics tags become text", () => {
+  assert.equal(lyricsFromTags([{ text: "hello" }]), "hello");
+  assert.equal(lyricsFromTags([{ syncText: [{ timestamp: 65500, text: "late" }] }]), "[01:05.50]late");
+  assert.equal(lyricsFromTags([]), "");
+});

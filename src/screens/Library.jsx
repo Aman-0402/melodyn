@@ -6,6 +6,7 @@ import { useLibrary } from "../context/LibraryContext.jsx";
 import { usePlayer } from "../context/PlayerContext.jsx";
 import { go } from "../hooks/useRoute.js";
 import { formatSize, groupSongs, sortSongs } from "../lib/library.js";
+import { tilt } from "../lib/tilt.js";
 import { readPrefs, writePrefs } from "../lib/prefs.js";
 
 const SORTS = [
@@ -101,7 +102,7 @@ export function Library() {
         <ul className="tiles">
           {groupSongs(songs, "artist").map((a) => (
             <li key={a.slug}>
-              <button type="button" onClick={() => go("artist", a.slug)}>
+              <button type="button" className="lean" {...tilt} onClick={() => go("artist", a.slug)}>
                 <ArtistPhoto artist={a} className="round" />
                 <strong>{a.name}</strong>
                 <small>{a.count} {a.count === 1 ? "song" : "songs"}</small>
@@ -115,7 +116,7 @@ export function Library() {
         <ul className="tiles">
           {groupSongs(songs, "album").map((a) => (
             <li key={a.slug}>
-              <button type="button" onClick={() => go("album", a.slug)}>
+              <button type="button" className="lean" {...tilt} onClick={() => go("album", a.slug)}>
                 <CoverArt song={a.songs[0]} />
                 <strong>{a.name}</strong>
                 <small>{a.songs[0].artist}</small>

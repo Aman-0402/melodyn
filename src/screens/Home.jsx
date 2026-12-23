@@ -1,6 +1,7 @@
 import { Heart, Shuffle } from "lucide-react";
 import { Empty } from "../components/AddSongs.jsx";
 import { ArtistRow } from "../components/ArtistRow.jsx";
+import { CoverFlow } from "../components/CoverFlow.jsx";
 import { SongList } from "../components/SongRow.jsx";
 import { useLibrary } from "../context/LibraryContext.jsx";
 import { usePlayer } from "../context/PlayerContext.jsx";
@@ -29,6 +30,8 @@ export function Home() {
   const artists = groupSongs(songs, "artist");
   const recent = recents.map(byId).filter((s) => s?.available).slice(0, 6);
   const all = sortSongs(here, "title");
+  // Recently played first, then the rest, for the cover flow.
+  const flow = [...recent, ...all.filter((s) => !recent.some((r) => r.id === s.id))].slice(0, 14);
   return (
     <div className="page">
       <h1 className="hello">{greeting()}</h1>
@@ -45,6 +48,13 @@ export function Home() {
         <h2 id="h-artists">Artists</h2>
         <ArtistRow artists={artists} />
       </section>
+
+      {flow.length > 1 && (
+        <section aria-labelledby="h-flow">
+          <h2 id="h-flow">{recent.length ? "Jump back in" : "Flip through"}</h2>
+          <CoverFlow songs={flow} onPlay={(s) => playList(flow.map((r) => r.id), s.id)} />
+        </section>
+      )}
 
       {recent.length > 0 && (
         <section aria-labelledby="h-recent">

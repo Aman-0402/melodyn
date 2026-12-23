@@ -1,11 +1,14 @@
 import { useEffect } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { BottomNav } from "./components/BottomNav.jsx";
-import { FullPlayer } from "./components/FullPlayer.jsx";
+import { FullPlayer, NowPanel } from "./components/FullPlayer.jsx";
 import { MiniPlayer } from "./components/MiniPlayer.jsx";
+import { Sidebar } from "./components/Sidebar.jsx";
 import { PlaylistPicker, Progress, SongMenu, TimerSheet, Toast } from "./components/Panels.jsx";
 import { usePlayer } from "./context/PlayerContext.jsx";
+import { useMedia } from "./hooks/useMedia.js";
 import { useRoute } from "./hooks/useRoute.js";
+import { useShortcuts } from "./hooks/useShortcuts.js";
 import { loadCover } from "./lib/art.js";
 import { themeOfCover } from "./lib/cover.js";
 import { Album, Artist, Missing } from "./screens/Artist.jsx";
@@ -64,6 +67,8 @@ export function App() {
   const route = useRoute();
   const { current, playing } = usePlayer();
   useSongColours();
+  useShortcuts();
+  const wide = useMedia("(min-width: 1000px)");
 
   // A new screen starts at the top.
   useEffect(() => {
@@ -72,21 +77,28 @@ export function App() {
 
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
   return (
-    <div className={`app ${playing ? "is-playing" : ""} ${current ? "has-mini" : ""}`}>
+    <div className={`app ${wide ? "wide" : ""} ${playing ? "is-playing" : ""} ${current ? "has-mini" : ""}`}>
       <div className="mist" aria-hidden>
         <i />
         <i />
       </div>
+      {wide && <Sidebar route={route} />}
       <main id="main" tabIndex={-1}>
         <AnimatePresence mode="wait" initial={false}>
-          <motion.div key={route.join("/") || "home"} initial={reduce ? false : { opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} exit={reduce ? undefined : { opacity: 0 }} transition={{ duration: 0.18 }}>
+          <motion.div key={route.join("/") || "home"} initial={reduce ? false : { opacity: 0, y: 18, rotateX: -4 }} animate={{ opacity: 1, y: 0, rotateX: 0 }} style={{ transformPerspective: 1200 }} exit={reduce ? undefined : { opacity: 0 }} transition={{ duration: 0.18 }}>
             <Screen route={route} />
           </motion.div>
         </AnimatePresence>
       </main>
-      <MiniPlayer />
-      <BottomNav route={route} />
-      <FullPlayer />
+      {wide ? (
+        <NowPanel />
+      ) : (
+        <>
+          <MiniPlayer />
+          <BottomNav route={route} />
+          <FullPlayer />
+        </>
+      )}
       <SongMenu />
       <PlaylistPicker />
       <TimerSheet />
