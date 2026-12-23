@@ -5,7 +5,7 @@
     "artist": "Anuv Jain",
     "album": "",
     "file": "Anuv Jain - Tu Keh De Toh.mp3",
-    "cover": "",
+    "cover": "music/Anuv%20Jain%20-%20Tu%20Keh%20De%20Toh.jpg",
     "duration": 192,
     "stream": "music/Anuv%20Jain%20-%20Tu%20Keh%20De%20Toh.mp3"
   },
@@ -15,7 +15,7 @@
     "artist": "Asees Kaur",
     "album": "",
     "file": "Asees Kaur - Hui Malang.mp3",
-    "cover": "",
+    "cover": "music/Asees%20Kaur%20-%20Hui%20Malang.jpg",
     "duration": 192,
     "stream": "music/Asees%20Kaur%20-%20Hui%20Malang.mp3"
   },
@@ -25,7 +25,7 @@
     "artist": "Banjaare",
     "album": "",
     "file": "Banjaare - Bairan.mp3",
-    "cover": "",
+    "cover": "music/Banjaare%20-%20Bairan.jpg",
     "duration": 151,
     "stream": "music/Banjaare%20-%20Bairan.mp3"
   },
@@ -35,7 +35,7 @@
     "artist": "Jasmine Sandlas",
     "album": "",
     "file": "Jasmine Sandlas - Vailiyaan de Sardaar.mp3",
-    "cover": "",
+    "cover": "music/Jasmine%20Sandlas%20-%20Vailiyaan%20de%20Sardaar.jpg",
     "duration": 194,
     "stream": "music/Jasmine%20Sandlas%20-%20Vailiyaan%20de%20Sardaar.mp3"
   },
@@ -45,7 +45,7 @@
     "artist": "KING",
     "album": "",
     "file": "KING - Tere Bina Piya.mp3",
-    "cover": "",
+    "cover": "music/KING%20-%20Tere%20Bina%20Piya.jpg",
     "duration": 236,
     "stream": "music/KING%20-%20Tere%20Bina%20Piya.mp3"
   },
@@ -55,7 +55,7 @@
     "artist": "Mitta Ror & Swara Verma",
     "album": "",
     "file": "Mitta Ror & Swara Verma - Sheesha (Aakhya Mai Aakh Ghali Jo Bairan).mp3",
-    "cover": "",
+    "cover": "music/Mitta%20Ror%20%26%20Swara%20Verma%20-%20Sheesha%20(Aakhya%20Mai%20Aakh%20Ghali%20Jo%20Bairan).jpg",
     "duration": 196,
     "stream": "music/Mitta%20Ror%20%26%20Swara%20Verma%20-%20Sheesha%20(Aakhya%20Mai%20Aakh%20Ghali%20Jo%20Bairan).mp3"
   },
@@ -65,7 +65,7 @@
     "artist": "Navjot Ahuja",
     "album": "",
     "file": "Navjot Ahuja - Khat.mp3",
-    "cover": "",
+    "cover": "music/Navjot%20Ahuja%20-%20Khat.jpg",
     "duration": 296,
     "stream": "music/Navjot%20Ahuja%20-%20Khat.mp3"
   },
@@ -75,7 +75,7 @@
     "artist": "Rito Riba",
     "album": "",
     "file": "Rito Riba - Dilruba Dilnasheen.mp3",
-    "cover": "",
+    "cover": "music/Rito%20Riba%20-%20Dilruba%20Dilnasheen.jpg",
     "duration": 173,
     "stream": "music/Rito%20Riba%20-%20Dilruba%20Dilnasheen.mp3"
   },
@@ -85,7 +85,7 @@
     "artist": "Ved Sharma",
     "album": "",
     "file": "Ved Sharma - Malang (Title Track).mp3",
-    "cover": "",
+    "cover": "music/Ved%20Sharma%20-%20Malang%20(Title%20Track).jpg",
     "duration": 287,
     "stream": "music/Ved%20Sharma%20-%20Malang%20(Title%20Track).mp3"
   }
