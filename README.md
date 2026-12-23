@@ -83,3 +83,5 @@ scripts/build-library.js
 - **Songs live in the browser's storage.** Clearing site data deletes them. The app asks the browser to keep the data, but a phone that is very low on space may still free it.
 - **Not built:** synced lyrics and listening rooms. Both need a server, and Melodyn has none.
 - An artist photo is the one you pick in the app, else `public/artists/<artist-slug>.webp` if the repository has one (slug = lowercase artist name with dashes), else the cover of one of their songs.
+
+**Opening:** each time the app starts, an animated logo plays for about three seconds with a short chime made in the browser. Skip it with the button or Escape; turn the animation or the sound off in Library under "Opening".

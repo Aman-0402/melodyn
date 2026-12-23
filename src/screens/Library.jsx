@@ -1,4 +1,4 @@
-import { RefreshCw } from "lucide-react";
+import { Play, RefreshCw } from "lucide-react";
 import { useEffect, useState } from "react";
 import { Empty, AddSongs } from "../components/AddSongs.jsx";
 import { ArtistPhoto, CoverArt } from "../components/CoverArt.jsx";
@@ -49,6 +49,33 @@ function AppVersion() {
   );
 }
 
+function OpeningOptions() {
+  const [on, setOn] = useState(() => readPrefs().opening !== false);
+  const [sound, setSound] = useState(() => readPrefs().openSound !== false);
+  return (
+    <section className="storage" aria-labelledby="h-opening">
+      <h2 id="h-opening">Opening</h2>
+      <label className="switch">
+        <input type="checkbox" checked={on} onChange={(e) => { setOn(e.target.checked); writePrefs({ opening: e.target.checked }); }} />
+        <span>
+          Opening animation
+          <small>A record lands, the M draws itself and the name rises, each time the app starts. Skipped when your phone asks for less motion.</small>
+        </span>
+      </label>
+      <label className="switch">
+        <input type="checkbox" checked={sound} onChange={(e) => { setSound(e.target.checked); writePrefs({ openSound: e.target.checked }); }} />
+        <span>
+          Opening sound
+          <small>A short chime. Some phones only allow sound after the first touch.</small>
+        </span>
+      </label>
+      <button type="button" className="btn" onClick={() => dispatchEvent(new Event("melodyn:opening"))}>
+        <Play size={18} aria-hidden /> Play the opening
+      </button>
+    </section>
+  );
+}
+
 function Storage() {
   const { usage: getUsage, imported, songs, liveBars, setLiveBars, ready } = useLibrary();
   const [u, setU] = useState(null);
@@ -95,6 +122,7 @@ export function Library() {
         <h1>Library</h1>
         <Empty title="No songs yet">Add audio files named like “Artist - Title.mp3”. Melodyn reads the artist, title, album and cover from them.</Empty>
         <Storage />
+      <OpeningOptions />
       <AppVersion />
       </div>
     );
@@ -156,6 +184,7 @@ export function Library() {
         </ul>
       )}
       <Storage />
+      <OpeningOptions />
       <AppVersion />
     </div>
   );

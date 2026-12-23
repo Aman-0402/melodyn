@@ -11,7 +11,7 @@ body {
 }
 html.sheet-open body { overflow: hidden; }
 h1, h2, h3 { font-family: var(--font-display); line-height: 1.1; margin: 0; letter-spacing: -0.01em; }
-h1 { font-size: clamp(1.9rem, 7vw, 2.5rem); font-weight: 800; }
+h1 { font-size: clamp(2.2rem, 8.6vw, 3rem); font-weight: 800; letter-spacing: -0.02em; }
 h2 { font-size: 1.2rem; font-weight: 700; margin-bottom: 0.7rem; }
 h2 small { color: var(--muted); font-family: var(--font-body); font-weight: 400; font-size: 0.85rem; margin-left: 0.4rem; }
 p { margin: 0; }
@@ -282,7 +282,7 @@ small { color: var(--muted); }
 .app.wide { display: grid; grid-template-columns: 250px minmax(0, 1fr) 410px; max-width: none; margin: 0; --pad: 40px; }
 .app.wide #main { padding-top: 34px; }
 .app.wide .page { width: 100%; max-width: 1040px; margin-inline: auto; gap: 30px; }
-.app.wide h1 { font-size: clamp(2.2rem, 3.4vw, 3.3rem); }
+.app.wide h1 { font-size: clamp(2.5rem, 3.8vw, 3.7rem); }
 .app.wide h2 { font-size: 1.35rem; }
 .app.wide .flow { --w: 220px; }
 .app.wide .tiles { grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 26px 20px; }
@@ -336,6 +336,37 @@ small { color: var(--muted); }
 .daily-cover > * { width: 100%; height: 100%; }
 .daily-text { min-width: 0; flex: 1; display: grid; gap: 2px; }
 .daily-text h2 { font-size: 0.85rem; font-weight: 600; color: var(--accent); letter-spacing: 0.02em; margin: 0; }
-.daily-text strong { font-size: 1.1rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.daily-text strong { font-size: 1.1rem; line-height: 1.2; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 .daily-text small { color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 @media (max-width: 380px) { .daily .btn { padding-inline: 14px; } .daily-cover { width: 64px; height: 64px; } }
+
+/* Opening: a record lands, the M draws itself, bars burst round it and the name rises. About three seconds. */
+.open { position: fixed; inset: 0; z-index: 9999; display: grid; place-content: center; justify-items: center; gap: 4vh; padding: env(safe-area-inset-top) 16px env(safe-area-inset-bottom); background: radial-gradient(circle at 50% 42%, #2a1f48 0%, #14101f 38%, #0b0a12 70%); overflow: hidden; }
+.open.out { animation: open-out 0.5s ease forwards; pointer-events: none; }
+.open-glow { position: absolute; width: 90vmin; height: 90vmin; left: 50%; top: 42%; translate: -50% -50%; border-radius: 50%; background: radial-gradient(circle, color-mix(in srgb, var(--accent-2) 38%, transparent), transparent 66%); opacity: 0; animation: open-glow 2.6s ease-out 0.3s forwards; }
+.open-art { position: relative; width: min(78vw, 46vh, 380px); height: auto; overflow: visible; }
+.open-art * { transform-box: fill-box; transform-origin: center; }
+.open-art .open-spoke { transform-box: view-box; transform-origin: 0 0; }
+.open-record { animation: open-land 1.15s cubic-bezier(0.16, 0.8, 0.3, 1) both; }
+.open-turn { animation: open-turn 7s linear infinite; }
+.open-m { stroke-dasharray: 1; animation: open-draw 0.95s cubic-bezier(0.5, 0, 0.2, 1) 0.5s both; }
+.open-ring { fill: none; stroke: var(--accent); stroke-width: 5; opacity: 0; animation: open-ring 1.4s ease-out 0.55s both; }
+.open-ring.two { stroke: var(--accent-2); animation-delay: 0.95s; }
+.open-bar { transform-origin: 50% 100%; opacity: 0; animation: open-bar 2.1s ease-out calc(0.55s + var(--i) * 0.022s) both; }
+.open-bar.a { fill: var(--accent); }
+.open-bar.b { fill: var(--accent-2); }
+.open-word { display: flex; margin: 0; font: 800 clamp(2.3rem, 10vw, 3.6rem) / 1.2 var(--font-display); letter-spacing: 0.02em; color: var(--text); }
+.open-word span { display: inline-block; animation: open-rise 0.7s cubic-bezier(0.2, 0.9, 0.3, 1) calc(1.05s + var(--k) * 0.06s) both; }
+.open-foot { position: absolute; bottom: calc(22px + env(safe-area-inset-bottom)); display: grid; justify-items: center; gap: 10px; }
+.open-hint { display: inline-flex; align-items: center; gap: 8px; color: var(--muted); animation: open-fade 0.4s ease both; }
+.open-skip { min-height: 44px; padding: 0 22px; border-radius: 999px; border: 1px solid var(--line); background: rgba(255, 255, 255, 0.06); color: var(--text); font: inherit; cursor: pointer; }
+.open-skip:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+@keyframes open-land { from { opacity: 0; transform: rotate(-300deg) scale(0.15); } 60% { opacity: 1; } to { opacity: 1; transform: none; } }
+@keyframes open-turn { to { transform: rotate(360deg); } }
+@keyframes open-draw { from { stroke-dashoffset: 1; opacity: 0; } 2% { opacity: 1; } to { stroke-dashoffset: 0; opacity: 1; } }
+@keyframes open-ring { from { opacity: 0.55; transform: scale(1); } to { opacity: 0; transform: scale(1.75); } }
+@keyframes open-bar { 0% { opacity: 0; transform: scaleY(0.04); } 15% { opacity: 1; } 40% { transform: scaleY(var(--h)); } 100% { opacity: 0.9; transform: scaleY(calc(var(--h) * 0.32)); } }
+@keyframes open-rise { from { opacity: 0; transform: translateY(70%) scale(0.8); } to { opacity: 1; transform: none; } }
+@keyframes open-glow { 0% { opacity: 0; transform: scale(0.6); } 40% { opacity: 1; } 100% { opacity: 0.7; transform: scale(1); } }
+@keyframes open-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes open-out { to { opacity: 0; transform: scale(1.04); } }

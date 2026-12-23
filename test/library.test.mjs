@@ -189,3 +189,17 @@ test("the song of the day is the same all day and changes with the date", () => 
   // The order the songs arrive in does not change the pick.
   assert.equal(songOfTheDay([...songs].reverse(), new Date(2026, 11, 23)).id, songOfTheDay(songs, new Date(2026, 11, 23)).id);
 });
+
+import { openingNotes } from "../src/lib/chime.js";
+test("the opening sound fits the three second animation", () => {
+  const notes = openingNotes();
+  assert.ok(notes.length >= 8);
+  for (const n of notes) {
+    assert.ok(n.f > 20 && n.f < 5000, `pitch ${n.f}`);
+    assert.ok(n.g > 0 && n.g <= 1, `gain ${n.g}`);
+    assert.ok(n.t >= 0 && n.t + n.d <= 3.3, `${n.t}+${n.d} runs past the opening`);
+  }
+  const chord = notes.filter((n) => n.t === 1.4);
+  const arpeggio = notes.filter((n) => n.type === "triangle");
+  assert.ok(chord.length >= 4 && arpeggio.every((n) => n.t < 1.4), "the chord lands after the rising notes");
+});
